@@ -1,0 +1,36 @@
+---
+import { home } from '../../data/home';
+import { getImageSrc } from '../../utils/imageMap';
+const logos = home.companyLogos;
+// 2 sets → CSS marquee animates translateX(-50%) for a seamless loop
+const repeated = [...logos, ...logos];
+---
+
+<!--
+  .company-logo-section:
+    background-color: surface-one (#ebeee9); border-radius: 16px
+  .company-logo-wrapper:
+    overflow: hidden; py-35 (max-991: py-20)
+  .company-logo / margin-right:
+    70px default | 90px ≥1280 | 115px ≥1440 | 50px ≤991 | 30px ≤479
+-->
+<section
+  class="bg-surface-one rounded-16"
+  aria-label="Trusted by companies"
+  data-fade
+>
+  <div class="main-container">
+    <div class="overflow-hidden py-35 max-991:py-20">
+      <div class="marquee-track">
+        {repeated.map((logo) => (
+          <img
+            src={getImageSrc(logo.src)}
+            alt={logo.alt}
+            loading="lazy"
+            class="mr-70 min-1280:mr-90 min-1440:mr-115 max-991:mr-50 max-479:mr-30 flex-shrink-0 block w-auto h-auto"
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

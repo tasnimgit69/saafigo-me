@@ -1,0 +1,153 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const featured = [
+  {
+    slug: 'leveraging-analytics-to-drive-growth-and-improve-experience',
+    title: 'Leveraging Analytics to Drive Growth and Improve Experience',
+    image: 'case-study-1.webp',
+  },
+  {
+    slug: 'the-power-of-loyalty-programs-to-improve-retention-in-saas',
+    title: 'The Power of Loyalty Programs to Improve Retention in SaaS',
+    image: 'case-study-2.webp',
+  },
+];
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const readMoreArrow = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20 12L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 7C15 7 20 10.6824 20 12C20 13.3176 15 17 15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<!--
+  case-study-section-dark 
+
+  section-gap-large:
+    base: py-100; min-1440: py-140; max-991: py-80
+
+  section-title-wrapper: mb-60 (base), mb-80 (@1280), mb-40 (@767)
+  section-title-block: flex col, align-center, text-center, gap-16
+  section-title-light: color white
+  section-title-except-light.our-advantages: color dark-text, max-w-480 (base), max-w-550 (@1440)
+
+  case-study-list: grid 2-col, gap-24; @767: 1-col
+
+  case-study-card-block-dark:
+    z-1; border border-border-dark; bg-dark-bg; rounded-16; p-16; relative; overflow-hidden
+
+  case-study-thumbnail-block: rounded-8, overflow-hidden
+  case-study-thumbnail: rounded-4 (≈ rounded in Tailwind)
+
+  case-study-title-link: mt-16 mb-24, no-underline
+  case-study-card-title-light: color white; hover: brand-primary; transition .3s
+
+  case-study-link-primary:
+    gap-8; color brand-primary; font-weight 500; no-underline; inline-flex; align-center
+    hover: color white
+
+  card-shape: absolute top-0 left-0; z-[-1]; opacity-50; w-55px h-830px; rounded-830px;
+    gradient white→transparent; blur(60px); rotate(-40deg); transform-origin 0 0
+
+  button-wrapper.case-study: flex center; mt-60 (base), mt-80 (@992), mt-30 (@767)
+
+  primary-button.bg-white:
+    bg-white; color secondary-color-two; rounded-100; p-4; flex justify-between; font-medium; shadow-xs; overflow-hidden
+-->
+<section aria-labelledby="case-studies-dark-heading">
+  <div class="main-container">
+
+    <!-- section-title-wrapper + section-title-block -->
+    <div class="mb-60 min-1280:mb-80 max-767:mb-40" data-fade-scale>
+      <div class="flex flex-col items-center text-center gap-16">
+        <h2 id="case-studies-dark-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white m-0">Case Studies</h2>
+        <p class="text-body text-dark-text m-0 max-w-480 min-1440:max-w-550">
+          Unlock your team's full potential, optimize sales processes, and drive substantial revenue growth with our platform.
+        </p>
+      </div>
+    </div>
+
+    <!-- case-study-list: 2-col → 1-col @767, gap-24 -->
+    <div
+      class="grid grid-cols-2 gap-24 max-767:grid-cols-1"
+      data-stagger
+    >
+      {featured.map((study) => (
+        <article
+          class="group relative z-[1] border border-solid border-border-dark bg-dark-bg rounded-16 p-[24px] overflow-hidden"
+          data-stagger-item
+        >
+
+          <!-- case-study-thumbnail-block: rounded-8, overflow-hidden -->
+          <a
+            href={`/case-studies/${study.slug}`}
+            class="block rounded-8 overflow-hidden"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <!-- case-study-thumbnail: rounded (≈ 4px) -->
+            <img
+              src={getImageSrc(study.image)}
+              alt={study.title}
+              loading="lazy"
+              class="w-full h-auto block rounded transition-transform duration-500 group-hover:scale-105"
+            />
+          </a>
+
+          <!-- case-study-title-link: mt-16 mb-24, no-underline -->
+          <a
+            href={`/case-studies/${study.slug}`}
+            class="no-underline block mt-16 mb-24"
+          >
+            <!-- case-study-card-title-light: white, hover brand-primary -->
+            <h3 class="
+ text-h3 2xl:text-[32px] font-medium text-ink-white m-0 leading-snug transition-colors duration-300 hover:text-brand-primary">
+              {study.title}
+            </h3>
+          </a>
+
+          <!-- case-study-link-primary: brand-primary, hover white, gap-8, font-medium -->
+          <a
+            href={`/case-studies/${study.slug}`}
+            class="inline-flex items-center gap-8 text-brand-primary font-medium no-underline transition-colors duration-300 hover:text-ink-white text-body"
+            aria-label={`Read case study: ${study.title}`}
+          >
+            <span>Read More</span>
+            <span class="leading-none" set:html={readMoreArrow} />
+          </a>
+
+          <!-- card-shape: white blur light, top-0 left-0 -->
+          <div
+            class="absolute top-0 left-0 z-[-1] opacity-50 pointer-events-none"
+            style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+            aria-hidden="true"
+          ></div>
+
+        </article>
+      ))}
+    </div>
+
+    <!-- button-wrapper.case-study: flex center; mt-80 base, max-991:mt-60, max-767:mt-30 -->
+    <div class="flex justify-center items-center mt-80 max-991:mt-60 max-767:mt-30" data-fade>
+
+      <!-- primary-button.bg-white: white bg, secondary-two text, lime icon block -->
+      <a
+        href="/case-studies"
+        class="inline-flex items-center justify-between bg-surface-white text-brand-secondary-two rounded-100 p-4 font-medium leading-none no-underline shadow-xs overflow-hidden hover:bg-brand-primary"
+      >
+        <span class="flex items-center pl-20 pr-16 text-body font-medium">View All Case Studies</span>
+        <span
+          class="flex items-center justify-center w-42 h-42 bg-brand-secondary-one text-ink-white rounded-full flex-shrink-0"
+          set:html={arrowIcon}
+        />
+      </a>
+
+    </div>
+
+  </div>
+</section>

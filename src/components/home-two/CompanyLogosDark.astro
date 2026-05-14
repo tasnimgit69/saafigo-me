@@ -1,0 +1,51 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const logos = [
+  { src: 'company-logo-dark-1.svg', alt: 'Company Logo' },
+  { src: 'company-logo-dark-2.svg', alt: 'Company Logo' },
+  { src: 'company-logo-dark-3.svg', alt: 'Company Logo' },
+  { src: 'company-logo-dark-4.svg', alt: 'Company Logo' },
+  { src: 'company-logo-dark-5.svg', alt: 'Company Logo' },
+];
+
+const repeated = [...logos, ...logos];
+---
+
+<!--
+  company-logo-section-dark 
+
+  section: no CSS rule (no bg, no padding)
+  company-logo-main-block: no CSS rule (passthrough)
+
+  company-logo-wrapper-dark:
+    filter: brightness(70%); overflow: hidden;
+    position: relative; width: 100%;
+    NO padding (dark variant differs from light .company-logo-wrapper which has py-35)
+
+  company-logo-marquee: display flex, justify-start, align-center
+  company-logo-container: flex none, display flex, justify-start, align-center
+  company-logo: mr-70 base, mr-90 @1280, mr-115 @1440, mr-50 @991, mr-30 @479
+
+  Animation (data-w-id on wrapper): opacity 0→1 + scale3d(0.9→1) → data-fade-scale
+-->
+<section aria-label="Trusted by companies">
+  <div class="main-container">
+    <div
+      class="relative w-full overflow-hidden"
+      style="filter: brightness(70%);"
+      data-fade-scale
+    >
+      <div class="marquee-track">
+        {repeated.map((logo) => (
+          <img
+            src={getImageSrc(logo.src)}
+            alt={logo.alt}
+            loading="lazy"
+            class="mr-70 min-1280:mr-90 min-1440:mr-115 max-991:mr-50 max-479:mr-30 flex-shrink-0 block w-auto h-auto"
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

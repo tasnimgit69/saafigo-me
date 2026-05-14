@@ -1,0 +1,30 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import IntegrationsGrid from '../components/integrations/IntegrationsGrid.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import { integrationsPage } from '../data/integrations';
+---
+
+<PageLayout
+  title="Integrations — Saafigo"
+  description="Connect your existing software stack with Saafigo. Explore 12+ native integrations including Slack, HubSpot, Stripe, and more."
+>
+  <PageHero
+    breadcrumb="Integrations"
+    heading={integrationsPage.hero.heading}
+    headingHighlight={integrationsPage.hero.headingHighlight}
+    headingEnd={integrationsPage.hero.headingEnd}
+    highlightShape="title-span-shape-integration.svg"
+    highlightSmallPadding="max-767"
+  />
+
+  <IntegrationsGrid />
+
+  <FAQSection
+    heading="Frequent Asked Questions"
+    subheading="Find clear answers to common questions about our services, processes, and support options. Learn more in our FAQ. Learn more in our FAQ. Learn more in"
+  />
+  <CTASection />
+</PageLayout>

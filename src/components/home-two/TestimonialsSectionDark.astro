@@ -1,0 +1,299 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const testimonials = [
+  {
+    image: 'testimonial-image-one.jpg',
+    author: 'Jonathon Smith',
+    title: '"Simplified Our Vision"',
+    text: '"Saafigo transformed how we present our app. The intuitive design and customization options simplified our vision, making our app\'s website a true reflection of what we offer."',
+  },
+  {
+    image: 'testimonial-image-two.jpg',
+    author: 'Carla Huston',
+    title: '"Great User Experience"',
+    text: '"Choosing Saafigo was a brilliant decision for our app\'s online presence. The template not only looks stunning but also provides an exceptional user experience."',
+  },
+  {
+    image: 'testimonial-image-three.jpg',
+    author: 'Jonathon Smith',
+    title: '"Easy Configuration"',
+    text: '"We were amazed at how easily we could customize our app\'s website using Saafigo. The dynamic content sections and intuitive controls allowed us to achieve our goals."',
+  },
+  {
+    image: 'testimonial-image-one.jpg',
+    author: 'Jonathon Smith',
+    title: '"Simplified Our Vision"',
+    text: '"Saafigo transformed how we present our app. The intuitive design and customization options simplified our vision, making our app\'s website a true reflection of what we offer."',
+  },
+];
+---
+
+<!--
+  testimonial-section-dark 
+
+  section-gap-bottom-large:
+    base: pb-100; min-1440: pb-140; max-991: pb-80
+
+  testimonial-bg-image-wrapper: flex col center; mb: -15%
+
+  testimonial-main-wrapper: z-10 relative
+
+  section-title-wrapper: mb-60; @1280: mb-80; @767: mb-40
+  section-title-block: flex col, center, text-center, gap-16
+  section-title-light.testimonial: color white; max-w-720 (base), max-w-850 (@1440)
+  section-title-except-light: color dark-text (no max-width)
+
+  testimonial-slider: flex gap-24; @479: flex-col
+
+  testimonial-fun-fact-wrapper:
+    z-1; rounded-16; p-1px (card-stroke border); flex col; justify-between
+    width: calc(33.33%-24px) base; calc(50%-24px) @991; auto @479
+    card-stroke inside: purple gradient
+
+  testimonial-fun-fact-block:
+    z-1; border border-border-dark; bg-dark-bg; rounded-16; p-20; flex col; justify-between; h-full; relative; overflow-hidden
+    @1440: p-40 px-32
+
+  testimonial-fun-fact-title: color white; 36px; font-weight 500
+  testimonial-fun-fact-text: color dark-text; 18px
+  testimonial-fun-fact-image: mt-24
+  star-ratting-wrapper: flex gap-2px; items-center; mb-16
+  testimonial-fun-fact-lower: @479 only: mt-40
+
+  testimonial-mask: width 66.67%; @991: 50%; @479: auto
+  testimonial-slider-item: width calc(50%-12px) mr-24; @991: width 100%
+
+  testimonal-slider-card-block:
+    border border-border-dark; bg-dark-bg; rounded-16; py-30 px-20
+    @1440: py-40 px-32
+
+  testimonial-slider-card-image: rounded-full; w-70px; mb-16
+    @1440: w-auto; mb-24
+  testimonial-card-author-name: color white; 24px; @1440: 26px
+  testimonial-separator: bg-#e3eeec; w-40px; h-1px; mt-25 mb-25
+  testimonial-card-title: color white; 24px; font-weight 500; mb-24
+    @1440: 28px; mb-32
+  testimonial-text-light: color dark-text
+-->
+<section aria-labelledby="testimonials-dark-heading" class="pb-100 min-1440:pb-140 max-991:pb-80 max-767:pb-60">
+  <div class="main-container">
+
+    <!-- testimonial-bg-image-wrapper: flex col center, mb -15% -->
+    <div
+      class="flex flex-col items-center pointer-events-none"
+      style="margin-bottom: -15%;"
+      aria-hidden="true"
+    >
+      <img
+        src={getImageSrc('testimonial-bg.webp')}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="block max-w-full"
+      />
+    </div>
+
+    <!-- testimonial-main-wrapper: z-10 relative -->
+    <div class="relative z-10">
+
+      <!-- section-title-wrapper + section-title-block -->
+      <div class="mb-60 min-1280:mb-80 max-767:mb-40" data-fade-scale>
+        <div class="flex flex-col items-center text-center gap-16">
+          <h2 id="testimonials-dark-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white m-0 max-w-720 min-1440:max-w-[1000px]">
+            We Support Businesses in Accelerating Growth Across Global Markets.
+          </h2>
+          <p class="text-body text-dark-text m-0">
+            Expand your business across borders with our proven strategies.
+          </p>
+        </div>
+      </div>
+
+      <!-- testimonial-slider: flex gap-24; @479: flex-col -->
+      <div
+        class="flex gap-24 max-479:flex-col"
+        id="testimonials-dark-row"
+        data-fade-scale
+      >
+
+        <!--
+          testimonial-fun-fact-wrapper:
+            z-1; rounded-16; p-px; flex col; justify-between; relative; overflow-hidden
+            Width JS-controlled: calc(33.33%-24px) → calc(50%-24px) @991 → auto @479
+        -->
+        <div
+          class="relative z-[1] flex-none rounded-16 p-px overflow-hidden flex flex-col"
+          id="testimonials-dark-funfact"
+          style="width: calc(33.33% - 24px);"
+        >
+          <!-- card-stroke: purple gradient border -->
+          <div
+            class="absolute inset-0 z-0 pointer-events-none"
+            style="background-image: linear-gradient(90deg, transparent, #6a39ee 50%, transparent);"
+            aria-hidden="true"
+          ></div>
+
+          <!--
+            testimonial-fun-fact-block:
+              z-1; border border-border-dark; bg-dark-bg; rounded-16; p-20; flex col; justify-between; h-full; relative; overflow-hidden
+              @1440: p-40 px-32
+          -->
+          <div class="relative z-[1] border border-solid border-border-dark bg-dark-bg rounded-16 p-20 min-1440:p-40 min-1440:px-32 flex flex-col justify-between h-full overflow-hidden">
+
+            <!-- testimonial-fun-fact-upper -->
+            <div>
+              <!-- testimonial-fun-fact-title: white, 36px, font-weight 500 -->
+              <div class="text-[36px] font-medium text-ink-white leading-tight">100+</div>
+              <!-- testimonial-fun-fact-text: dark-text, 18px -->
+              <div class="text-[18px] text-dark-text mt-4">Company's used Saafigo</div>
+              <!-- testimonial-fun-fact-image: mt-24 -->
+              <img
+                src={getImageSrc('testimonial-fun-fact-image.webp')}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="mt-24 block"
+              />
+            </div>
+
+            <!-- testimonial-fun-fact-lower: @479 only mt-40 -->
+            <div class="max-479:mt-40">
+              <!-- star-ratting-wrapper: flex gap-2px items-center mb-16 -->
+              <div class="flex items-center gap-[2px] mb-16">
+                {Array.from({ length: 5 }).map(() => (
+                  <img
+                    src={getImageSrc('star.svg')}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    class="block"
+                  />
+                ))}
+              </div>
+              <!-- testimonial-fun-fact-text: dark-text, 18px -->
+              <p class="text-[18px] text-dark-text m-0">
+                It's the best tool for remote pair programming. Latency is important, keyboard binding all just works. It feels like you're working on a shared computer.
+              </p>
+            </div>
+
+            <!-- card-shape: white blur light -->
+            <div
+              class="absolute top-0 left-0 z-[-1] opacity-50 pointer-events-none"
+              style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+
+        <!--
+          testimonial-mask: overflow-hidden
+          Width JS-controlled: 66.67% → 50% @991 → auto @479
+          Track: flex row, translateX via JS for auto-slider
+        -->
+        <div
+          class="overflow-hidden flex-none"
+          id="testimonials-dark-mask"
+          style="width: 66.67%;"
+        >
+          <div
+            class="flex transition-transform duration-700 ease-in-out"
+            id="testimonials-dark-track"
+          >
+            {testimonials.map((t, i) => (
+              <div
+                class="flex-none mr-24"
+                id={`testimonials-dark-slide-${i}`}
+                style="width: calc(50% - 12px);"
+              >
+                <!--
+                  testimonal-slider-card-block:
+                    border border-border-dark; bg-dark-bg; rounded-16
+                    py-30 px-20 base; @1440: py-40 px-32
+                -->
+                <div class="border border-solid border-border-dark bg-dark-bg rounded-16 py-30 px-20 min-1440:py-40 min-1440:px-32">
+
+                  <!--
+                    testimonial-slider-card-image:
+                      rounded-full; w-70px; mb-16 base
+                      @1440: w-auto; mb-24
+                  -->
+                  <img
+                    src={getImageSrc(t.image)}
+                    alt={t.author}
+                    loading="lazy"
+                    class="rounded-full w-100 h-auto block mb-16 min-1440:w-100 min-1440:h-100 min-1440:mb-24"
+                  />
+
+                  <!-- testimonial-card-author-name: white; 24px base; 26px @1440 -->
+                  <div class="text-card-num text-ink-white min-1440:text-[26px]">{t.author}</div>
+
+                  <!-- testimonial-separator: #e3eeec; w-40; h-1px; mt-25 mb-25 -->
+                  <div class="w-40 h-px mt-25 mb-25" style="background-color: #e3eeec;"></div>
+
+                  <!-- testimonial-card-title: white; 24px; font-weight 500; mb-24; @1440: 28px mb-32 -->
+                  <div class="text-card-num font-medium text-ink-white mb-24 min-1440:text-[28px] min-1440:mb-32">{t.title}</div>
+
+                  <!-- testimonial-text-light: dark-text -->
+                  <p class="text-body text-dark-text m-0">{t.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const funFact = document.getElementById('testimonials-dark-funfact') as HTMLElement | null;
+  const mask    = document.getElementById('testimonials-dark-mask')    as HTMLElement | null;
+  const track   = document.getElementById('testimonials-dark-track')   as HTMLElement | null;
+  const slides  = track ? Array.from(track.children) as HTMLElement[] : [];
+
+  let currentIndex = 0;
+
+  function getVisibleCount(): number {
+    return window.innerWidth <= 991 ? 1 : 2;
+  }
+
+  function applyLayout(): void {
+    if (!funFact || !mask) return;
+    const w = window.innerWidth;
+    if (w <= 479) {
+      funFact.style.width = '';
+      mask.style.width    = '';
+      slides.forEach((s) => { s.style.width = '100%'; });
+    } else if (w <= 991) {
+      funFact.style.width = 'calc(50% - 24px)';
+      mask.style.width    = '50%';
+      slides.forEach((s) => { s.style.width = '100%'; });
+    } else {
+      funFact.style.width = 'calc(33.33% - 24px)';
+      mask.style.width    = '66.67%';
+      slides.forEach((s) => { s.style.width = 'calc(50% - 12px)'; });
+    }
+    goToSlide(currentIndex);
+  }
+
+  function goToSlide(index: number): void {
+    if (!track || slides.length === 0) return;
+    const maxIndex = Math.max(0, slides.length - getVisibleCount());
+    const safeIndex = Math.min(index, maxIndex);
+    const slideWidth = (slides[safeIndex] as HTMLElement).offsetWidth + 24;
+    track.style.transform = `translateX(-${safeIndex * slideWidth}px)`;
+    currentIndex = safeIndex;
+  }
+
+  function next(): void {
+    const maxIndex = Math.max(0, slides.length - getVisibleCount());
+    goToSlide(currentIndex >= maxIndex ? 0 : currentIndex + 1);
+  }
+
+  applyLayout();
+  window.addEventListener('resize', applyLayout);
+
+  const intervalId = setInterval(next, 3000);
+  document.addEventListener('astro:before-swap', () => clearInterval(intervalId));
+</script>

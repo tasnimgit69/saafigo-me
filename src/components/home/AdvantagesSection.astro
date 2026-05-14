@@ -1,0 +1,92 @@
+---
+import { home } from '../../data/home';
+import { getImageSrc } from '../../utils/imageMap';
+const { advantages } = home;
+---
+
+<!--
+  .our-advantage-section: bg-surface-two (#f9faf6); rounded-16
+  .margin-y: my-16 (16px top + bottom)
+  .section-gap inner wrapper: py-100 → max-991:py-80 → max-767:py-60 → min-1280:py-130
+  .section-title-wrapper: mb-60 → max-991:mb-80 → max-767:mb-40
+-->
+<section
+  class="bg-surface-two rounded-16 my-16"
+  aria-labelledby="advantages-heading"
+>
+  <div class="section-gap max-991:py-80 max-767:py-60">
+    <div class="main-container">
+
+      <!--
+        .section-title-block: flex col, items-center, gap-16, text-center
+        .section-title-except.our-advantages: max-w-480 → min-1440:max-w-550
+      -->
+      <div class="flex flex-col items-center gap-16 text-center mb-80 max-991:mb-40">
+        <h2 class="m-0" id="advantages-heading" data-fade-scale>{advantages.heading}</h2>
+        <p class="m-0 max-w-480 min-1440:max-w-550" data-fade-scale>
+          {advantages.subheading}
+        </p>
+      </div>
+
+      <!--
+        .our-advantages-wrapper: grid 2-col, gap-24 → max-479:1-col
+        .our-advantages-card-block: bg-surface-one, border, rounded-8
+          p-20 → max-991:p-32 → max-479:p-16
+        .our-advantage-image: rounded-4, w-full
+        .our-advantage-content-block: mt-20 → max-991:mt-32
+        .our-advantage-title (h3): mb-16 via global base → max-479:mb-10
+        .our-advantage-except (p): mb-0 (overrides global p mb-16)
+      -->
+      <div
+        class="grid grid-cols-2 gap-24 max-767:grid-cols-1"
+        id="advantages-grid"
+      >
+        {advantages.items.map((item) => (
+          <article class="border border-solid border-border bg-surface-one rounded-8 p-32 max-991:p-32 max-479:p-16">
+            <img
+              src={getImageSrc(item.image)}
+              alt={item.title}
+              loading="lazy"
+              class="w-full block rounded-4"
+            />
+            <div class="mt-32">
+              <h3 class="mb-[16px]">{item.title}</h3>
+              <p class="m-0">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--
+  GSAP: each card starts opacity:0 scale:0.9 → staggered scroll-triggered reveal
+-->
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('advantages-grid');
+    if (!grid) return;
+    const cards = grid.querySelectorAll<HTMLElement>('article');
+    gsap.fromTo(
+      Array.from(cards),
+      { opacity: 0, scale: 0.9 },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top 85%',
+        },
+      }
+    );
+  });
+</script>

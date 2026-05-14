@@ -1,0 +1,24 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import CaseStudiesGrid from '../components/case-studies/CaseStudiesGrid.astro';
+---
+
+<PageLayout
+  title="Case Studies — Saafigo"
+  description="Explore real-world results achieved by our clients through Saafigo's sales management and consulting solutions."
+>
+  <PageHero
+    breadcrumb="Case Studies"
+    heading="Dive Into Our"
+    headingHighlight="Case Studies"
+    headingEnd="for Industry Insights"
+    highlightShape="title-span-shape-case-study.svg"
+    highlightSmallPadding="max-767"
+  />
+
+  <CaseStudiesGrid />
+
+  <CTASection />
+</PageLayout>

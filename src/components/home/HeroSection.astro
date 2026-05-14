@@ -1,0 +1,255 @@
+---
+import { home } from '../../data/home';
+import { getImageSrc } from '../../utils/imageMap';
+const { hero } = home;
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<!--
+  .home-hero-section:
+    background: linear-gradient(#ebeee9b3, #ebeee9b3) + hero-bg-image.jpg
+    border-radius: 16px; margin-bottom: 16px; overflow: hidden
+    padding-top: 170px (abs header) → 80px (Astro, sticky header)
+    padding-bottom: 70px
+    min-height: 465px → 480px (closest token)
+    ≥1280px: min-height: 510px → 500px
+    ≤767px: pt-150→60px, pb-50
+-->
+<section
+  class="relative rounded-16 mb-16 overflow-hidden pt-150 pb-70 min-h-480 max-767:pt-130 max-767:pb-50 min-1280:min-h-500"
+  aria-label="Hero"
+>
+
+  <!-- Background image layer (bg-right: background-position: 100% 0) -->
+  <div
+    class="absolute inset-0 bg-cover bg-right-top"
+    style={`background-image: url(${getImageSrc('hero-bg-image.webp')})`}
+    aria-hidden="true"
+  ></div>
+
+  <!-- Overlay: linear-gradient(#ebeee9b3, #ebeee9b3) = surface-one at ~70% opacity -->
+  <div
+    class="absolute inset-0 bg-surface-one/70"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Content (above bg layers) -->
+  <div class="relative z-10 main-container">
+
+    <!--
+      .home-hero-wrapper:
+        grid-template-columns: 1fr 1.25fr; gap: 40px; place-items: center
+        ≥1280px: grid-template-columns: 1fr 1.1fr; gap: 60px
+        ≥1440px: gap: 80px
+        ≤767px: grid-template-columns: 1fr (single column)
+    -->
+    <div class="grid grid-cols-hero gap-40 items-center min-1280:grid-cols-hero-lg min-1280:gap-60 min-1440:gap-80 max-991:grid-cols-1">
+
+      <!--
+        .home-hero-content-block:
+          flex-flow: column; justify-content: flex-start; align-items: flex-start
+          ≤767px: align-items: center
+      -->
+      <div class="flex flex-col items-start max-767:items-center">
+
+        <!--
+          .home-hero-title (h1):
+            Uses global h1 styles: 52px / 500 / 1.3 / ink-heading
+            ≥1280px: margin-right: 40px
+            ≤767px: text-align: center
+          .hero-title-span:
+            background-image: url('/images/title-span-shape.svg')
+            background-position: 50%; background-repeat: no-repeat; background-size: contain
+            padding: 0 10px; display: inline-block
+        -->
+        <h1
+          class="text-h1 max-767:text-[32px] 2xl:text-[72px] font-medium text-ink-heading m-0 max-767:text-center min-1280:mr-40"
+          data-hero-animate
+        >
+          {hero.heading}
+          <span
+            class="inline-block px-10 bg-center bg-no-repeat bg-contain"
+            style={`background-image: url(${getImageSrc('title-span-shape.svg')})`}
+          >{hero.headingHighlight}</span>
+          {' '}{hero.headingEnd}
+        </h1>
+
+        <!--
+          .home-hero-except (p):
+            margin-top: 24px; margin-bottom: 42px
+            ≥1440px: margin-bottom: 64px
+            ≤767px: text-align: center; max-width: 550px → max-w-hero (640px, closest token)
+        -->
+        <p
+          class="text-[20px] text-ink-body mt-24 mb-[30px] lg:mb-[44px] m-0 min-1440:mb-64 max-767:text-center max-767:max-w-hero"
+          data-hero-animate
+        >
+          {hero.subheading}
+        </p>
+
+        <!--
+          .home-hero-button-wrapper:
+            flex; align-items: center; gap: 8px
+            background-color: brand-secondary-one (#0a0119)
+            border-radius: 100px; padding: 8px
+            box-shadow: 0 4px 8px #10182873, inset 0 16px 24px #ffffff80 → shadow-sm
+            ≤479px: border-radius: 16px; flex-wrap; padding-top/bottom: 16px
+        -->
+        <div
+          class="inline-flex items-center gap-8 bg-brand-secondary-one rounded-100 p-8 shadow-sm max-479:rounded-16 max-479:flex-wrap max-479:py-16"
+          data-hero-animate
+        >
+
+          <!--
+            .button-link.text-color-white:
+              color: white; border-radius: 100px; padding: 12px 24px
+              font-weight: 500; no background (transparent inside dark wrapper)
+              hover: background-color: white; color: brand-secondary-one
+          -->
+          <a
+            href={hero.primaryButton.href}
+            class="text-ink-white font-medium text-[20px] rounded-100 px-24 py-15 no-underline transition-colors duration-300 hover:bg-surface-white hover:text-brand-secondary-one leading-none"
+          >
+            {hero.primaryButton.label}
+          </a>
+
+          <!--
+            .secndary-button:
+              background-color: brand-primary; border-radius: 100px; padding: 4px
+              flex; justify-center; align-items: center; overflow: hidden
+              box-shadow: 0 2px 6px #1018280f, 0 2px 4px #1018280a → shadow-xs
+            .button-icon-block.bg-white (LEFT, icon circle):
+              background-color: white; width: 42px; height: 42px → w-40 h-40 (closest)
+              border-radius: 50%; flex; justify/align: center; overflow: hidden
+            .button-content-block.secondary (RIGHT, text):
+              padding-left: 16px; padding-right: 20px
+          -->
+          <a
+            href={hero.secondaryButton.href}
+            class="inline-flex items-center bg-brand-primary text-brand-secondary-one rounded-100 p-5 font-medium leading-none no-underline shadow-xs overflow-hidden"
+          >
+            <!-- Icon circle (left) -->
+            <span
+              class="flex items-center justify-center w-40 h-40 bg-surface-white text-brand-secondary-one rounded-full flex-shrink-0 overflow-hidden"
+              set:html={arrowIcon}
+            />
+            <!-- Text (right, pl-16 pr-20 per .button-content-block.secondary) -->
+            <span class="flex items-center justify-center pl-16 pr-20 text-[20px] font-medium">
+              {hero.secondaryButton.label}
+            </span>
+          </a>
+
+        </div>
+
+        <!--
+          .community-wrapper:
+            flex-wrap; align-items: center; gap: 10px; margin-top: 60px
+            ≥1280px: gap: 24px
+            ≤767px: justify-center; gap: 24px / 16px; margin-top: 40px
+        -->
+        <div
+          class="flex flex-wrap items-center gap-10 md:mt-[30px] lg:mt-[60px] min-1280:gap-24 max-767:justify-center max-767:gap-24 max-767:mt-30"
+          data-hero-animate
+        >
+          <!--
+            .community-image: max-width: 186px → max-w-180 (closest token)
+          -->
+          <img
+            src={getImageSrc(hero.community.image)}
+            alt="Community members"
+            width="186"
+            height="auto"
+            loading="eager"
+            class="max-w-180 block"
+          />
+          <!--
+            .comunity-text: color: brand-secondary-one; font-weight: 500
+          -->
+          <span class="text-[20px] font-medium text-brand-secondary-one leading-snug">
+            {hero.community.text}
+          </span>
+        </div>
+
+      </div><!-- /content block -->
+
+      <!--
+        .home-hero-image-wrapper:
+          column-count: 2; column-gap: 20px
+          ≤479px: column-gap: 10px
+
+        Image block margins:
+          .one (i=0): margin-top: 80px; margin-bottom: 20px
+            ≥1280px: margin-top: 100px
+            ≥1440px: margin-top: 120px
+            ≤767px:  margin-top: 100px
+            ≤479px:  margin-top: 40px; margin-bottom: 10px
+          .two (i=2): margin-bottom: 20px
+            ≤767px:  padding-right: 60px
+            ≤479px:  margin-bottom: 10px
+          Others (i=1, i=3): margin-bottom: 20px (column gap spacing)
+
+        .home-hero-image: border-radius: 14px → rounded-16 (closest); shadow-xs
+      -->
+      <div
+        class="columns-2 gap-20 max-479:gap-10 mr-[0px] 2xl:mr-[-240px]"
+        data-hero-animate
+      >
+        {hero.images.map((img, i) => (
+          <div
+            class:list={[
+              'break-inside-avoid mb-20 max-479:mb-10',
+              i === 0
+                ? 'mt-80 min-1280:mt-100 min-1440:mt-120 max-767:mt-100 max-479:mt-40'
+                : '',
+              i === 2
+                ? 'max-767:pr-60'
+                : '',
+            ]}
+          >
+            <img
+              src={getImageSrc(img.src)}
+              alt={img.alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class="w-full block rounded-16 shadow-xs"
+            />
+          </div>
+        ))}
+      </div>
+
+    </div><!-- /grid wrapper -->
+
+  </div><!-- /main-container -->
+
+</section>
+
+<!--
+  GSAP hero animation:
+  each hero element starts at opacity:0; scale3d(0.9,0.9,1) and
+  animates to opacity:1; scale(1) — sequentially (staggered).
+  Replicates data-w-id scroll triggers with stagger: 0.12.
+  No ScrollTrigger needed — hero is above the fold and fires on DOMContentLoaded.
+-->
+<script>
+  import gsap from 'gsap';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll<HTMLElement>('[data-hero-animate]');
+    if (!items.length) return;
+
+    gsap.fromTo(
+      Array.from(items),
+      { opacity: 0, scale: 0.9 },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.12,
+      }
+    );
+  });
+</script>

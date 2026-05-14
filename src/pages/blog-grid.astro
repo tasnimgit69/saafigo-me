@@ -1,0 +1,22 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import BlogGrid from '../components/blog/BlogGrid.astro';
+---
+
+<PageLayout
+  title="Blog — Saafigo"
+  description="Read the latest articles on SaaS growth, sales management, product strategy, and more from the Saafigo team."
+>
+  <PageHero
+    breadcrumb="Blog & Articles"
+    heading="Our Latest"
+    headingHighlight="Articles"
+    highlightShape="title-span-shape-blog.svg"
+  />
+
+  <BlogGrid />
+
+  <CTASection />
+</PageLayout>

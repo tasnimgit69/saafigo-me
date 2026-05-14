@@ -1,0 +1,79 @@
+---
+import { about } from '../../data/about';
+import { getImageSrc } from '../../utils/imageMap';
+
+const [factOne, factTwo, factThree] = about.funFacts.items;
+---
+
+<section class="rounded-16 bg-surface-two mt-16" aria-label="Company statistics">
+  <div class="section-gap">
+    <div class="main-container">
+
+      <!-- fun-fact-wrapper: grid 1.5fr 1fr, gap-16 → ≥1280: gap-24 → ≤991: single col gap-24 -->
+      <div class="grid grid-cols-fun-fact gap-16 min-1280:gap-24 max-991:grid-cols-1 max-991:gap-24">
+
+        <!-- fun-fact-inner-block (left column): image + 2-col grid of small blocks -->
+        <div>
+          <img
+            src={getImageSrc(about.funFacts.image)}
+            alt="Fun fact background"
+            loading="lazy"
+            class="rounded-4 block w-full"
+            data-fade-scale
+          />
+
+          <!-- fun-fact-inner-grid: grid 1fr 1fr, gap-16, mt-16 → ≥1280: gap-24 mt-24 → ≤767: grid-cols-1 -->
+          <div class="grid grid-cols-2 gap-16 mt-16 min-1280:gap-24 min-1280:mt-24 max-991:gap-24 max-991:mt-24 max-767:grid-cols-1">
+
+            <!-- fun-fact-block bg-one -->
+            <div
+              class="rounded-4 flex flex-col justify-between p-16 min-1280:p-24 max-991:p-24"
+              style={`background-color: ${factOne.bgColor};`}
+              data-fade-scale
+            >
+              <p class="text-body text-ink-body mt-0 mb-0">{factOne.description}</p>
+              <div
+                class="mt-16 pt-8"
+                style={`border-top: 1px solid ${factOne.borderColor};`}
+              >
+                <h3 class="mt-0 mb-0">{factOne.stat}</h3>
+              </div>
+            </div>
+
+            <!-- fun-fact-block bg-two -->
+            <div
+              class="rounded-4 flex flex-col justify-between p-16 min-1280:p-24 max-991:p-24"
+              style={`background-color: ${factTwo.bgColor};`}
+              data-fade-scale
+            >
+              <p class="text-body text-ink-body mt-0 mb-0">{factTwo.description}</p>
+              <div
+                class="mt-16 pt-8"
+                style={`border-top: 1px solid ${factTwo.borderColor};`}
+              >
+                <h3 class="mt-0 mb-0">{factTwo.stat}</h3>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- fun-fact-block bg-three (right column) -->
+        <div
+          class="rounded-4 flex flex-col justify-between p-16 min-1280:p-24 max-991:p-24 max-991:min-h-300 max-767:min-h-250"
+          style={`background-color: ${factThree.bgColor}; background-image: url(${getImageSrc('fun-fact-bg-shape.svg')}); background-position: 100% 70%; background-repeat: no-repeat; background-size: auto;`}
+          data-fade-scale
+        >
+          <p class="text-body text-ink-body mt-0 mb-0">{factThree.description}</p>
+          <div
+            class="mt-16 pt-8"
+            style={`border-top: 1px solid ${factThree.borderColor};`}
+          >
+            <h3 class="mt-0 mb-0">{factThree.stat}</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

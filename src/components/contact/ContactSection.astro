@@ -1,0 +1,215 @@
+---
+import { contact } from '../../data/contact';
+
+const linkedinIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+  <g clip-path="url(#clip-li)">
+    <path d="M15.9968 16.0005L16.0008 15.9998V10.1318C16.0008 7.26114 15.3828 5.0498 12.0268 5.0498C10.4135 5.0498 9.33082 5.93514 8.88882 6.77447H8.84216V5.3178H5.66016V15.9998H8.97349V10.7105C8.97349 9.31781 9.23749 7.97114 10.9622 7.97114C12.6615 7.97114 12.6868 9.56047 12.6868 10.7998V16.0005H15.9968Z" fill="currentColor"/>
+    <path d="M0.263672 5.31836H3.58101V16.0004H0.263672V5.31836Z" fill="currentColor"/>
+    <path d="M1.92133 0C0.860667 0 0 0.860667 0 1.92133C0 2.982 0.860667 3.86067 1.92133 3.86067C2.982 3.86067 3.84267 2.982 3.84267 1.92133C3.842 0.860667 2.98133 0 1.92133 0Z" fill="currentColor"/>
+  </g>
+  <defs><clipPath id="clip-li"><rect width="16" height="16" fill="currentColor"/></clipPath></defs>
+</svg>`;
+
+const twitterIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+  <g clip-path="url(#clip-tw)">
+    <path d="M9.4893 6.77491L15.3176 0H13.9365L8.87577 5.88256L4.8338 0H0.171875L6.28412 8.89547L0.171875 16H1.55307L6.8973 9.78782L11.1659 16H15.8278L9.48896 6.77491H9.4893ZM7.59756 8.97384L6.97826 8.08805L2.05073 1.03974H4.17217L8.14874 6.72795L8.76804 7.61374L13.9371 15.0075H11.8157L7.59756 8.97418V8.97384Z" fill="currentColor"/>
+  </g>
+  <defs><clipPath id="clip-tw"><rect width="16" height="16" fill="currentColor"/></clipPath></defs>
+</svg>`;
+
+const instagramIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 25" fill="none" aria-hidden="true">
+  <path d="M2.5 12.75C2.5 8.27166 2.5 6.03249 3.89124 4.64124C5.28249 3.25 7.52166 3.25 12 3.25C16.4783 3.25 18.7175 3.25 20.1088 4.64124C21.5 6.03249 21.5 8.27166 21.5 12.75C21.5 17.2283 21.5 19.4675 20.1088 20.8588C18.7175 22.25 16.4783 22.25 12 22.25C7.52166 22.25 5.28249 22.25 3.89124 20.8588C2.5 19.4675 2.5 17.2283 2.5 12.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16.5 12.75C16.5 15.2353 14.4853 17.25 12 17.25C9.51472 17.25 7.5 15.2353 7.5 12.75C7.5 10.2647 9.51472 8.25 12 8.25C14.4853 8.25 16.5 10.2647 16.5 12.75Z" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M17.509 7.25H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const socialIcons: Record<string, string> = {
+  LinkedIn: linkedinIcon,
+  Twitter: twitterIcon,
+  Instagram: instagramIcon,
+};
+
+---
+
+<section class="rounded-16 bg-surface-two section-gap mt-16" aria-label="Contact information and form">
+  <div class="main-container">
+
+    <div class="mb-[25px] lg:mb-[60px]" data-fade-scale>
+      <p class="text-body text-brand-secondary-two font-medium mt-0 mb-16">{contact.sectionLabel}</p>
+      <h2 class="text-h2 max-767:text-[30px] 2xl:text-[56px] text-ink-heading font-medium mt-0 mb-0">{contact.sectionHeading}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-40 min-992:[grid-template-columns:1fr_1.25fr] min-1280:gap-64">
+
+      <!-- Contact Info -->
+      <aside class="flex flex-col gap-[12px] lg:gap-[30px]">
+
+        <div data-fade-scale>
+          <p class="text-body text-brand-secondary-two font-medium mb-16">Contact</p>
+          <a
+            href={`mailto:${contact.info.email}`}
+            class="text-card-num text-ink-heading font-medium no-underline hover:text-brand-secondary-two transition-colors duration-300 break-all"
+          >
+            {contact.info.email}
+          </a>
+        </div>
+
+        <div data-fade-scale>
+          <p class="text-body text-brand-secondary-two font-medium mb-16">Follow</p>
+          <div class="flex items-center gap-16">
+            {contact.info.socials.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-40 h-40 rounded-full bg-brand-secondary-two text-ink-white flex items-center justify-center transition-colors duration-300 hover:bg-brand-primary hover:text-brand-secondary-one"
+                aria-label={social.label}
+                set:html={socialIcons[social.label] ?? ''}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div data-fade-scale>
+          <p class="text-body text-ink-body mb-0">{contact.description}</p>
+        </div>
+
+      </aside>
+
+      <!-- Contact Form -->
+      <div data-fade-scale>
+        <form
+          id="contact-form"
+          name="Contact Form"
+          method="POST"
+          novalidate
+          aria-label="Contact form"
+        >
+          <div class="grid grid-cols-1 gap-24 mb-24 max-479:grid-cols-1">
+
+            <div>
+              <label class="block text-body text-ink-heading font-medium mb-12" id="services-label">
+                Services
+              </label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="services-label">
+                {contact.form.services.map((service) => (
+                  <label class="radio-label bg-[#ebeee9]">
+                    <input type="radio" name="services" value={service} />
+                    {service}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-body text-ink-heading font-medium mb-12" id="budget-label">
+                Your Budget
+              </label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="budget-label">
+                {contact.form.budgets.map((budget) => (
+                  <label class="radio-label bg-[#ebeee9]">
+                    <input type="radio" name="budget" value={budget} />
+                    {budget}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          <div class="grid grid-cols-2 gap-24 mb-24 max-479:grid-cols-1">
+            <div>
+              <label for="contact-name" class="block text-body text-ink-heading font-medium mb-12">
+                Your name
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="input-field"
+                placeholder=""
+                required
+                maxlength="256"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block text-body text-ink-heading font-medium mb-12">
+                Email address
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="input-field"
+                placeholder=""
+                required
+                maxlength="256"
+              />
+            </div>
+          </div>
+
+          <div class="mb-24 col-span-2">
+            <label for="contact-message" class="block text-body text-ink-heading font-medium mb-12">
+              Type your message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="input-field-text-area"
+              placeholder=""
+              maxlength="5000"
+            ></textarea>
+          </div>
+
+          <div class="flex justify-start">
+            <button
+              type="submit"
+              class="bg-brand-secondary-one text-ink-white rounded-100 py-15 px-24 font-medium leading-none mt-[20px] max-479:mt-24 shadow-sm border-0 cursor-pointer transition-colors duration-300 hover:bg-brand-primary hover:text-brand-secondary-one"
+            >
+              {contact.form.submitLabel}
+            </button>
+          </div>
+
+          <div id="form-success" class="hidden mt-16 p-16 rounded-8 bg-surface-two text-ink-heading font-medium" role="alert">
+            {contact.form.successMessage}
+          </div>
+          <div id="form-error" class="hidden mt-16 p-16 rounded-8 bg-surface-one text-ink-body" role="alert">
+            {contact.form.errorMessage}
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const successMsg = document.getElementById('form-success');
+  const errorMsg = document.getElementById('form-error');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    successMsg?.classList.add('hidden');
+    errorMsg?.classList.add('hidden');
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action || '/', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' },
+      });
+
+      if (res.ok) {
+        successMsg?.classList.remove('hidden');
+        form.reset();
+      } else {
+        errorMsg?.classList.remove('hidden');
+      }
+    } catch {
+      errorMsg?.classList.remove('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,95 @@
+---
+import { home } from '../../data/home';
+import { getImageSrc } from '../../utils/imageMap';
+const { features } = home;
+
+const imgLayout = [
+  {
+    area:  'flex relative overflow-hidden justify-end items-end',
+    main:  'block relative z-[2] rounded-16 max-w-full -mb-15 shadow-[0_2px_9px_#0000001a]',
+  },
+  {
+    area:  'flex relative overflow-hidden justify-center items-center',
+    main:  'block relative z-[2] rounded-16 max-w-full',
+  },
+  {
+    area:  'flex relative overflow-hidden h-full justify-start items-end',
+    main:  'block relative z-[2] rounded-16 max-w-full shadow-[0_2px_9px_#0000001a]',
+  },
+  {
+    area:  'flex relative overflow-hidden justify-end items-end',
+    main:  'block relative z-[2] rounded-16 max-w-full -mb-15 shadow-[0_2px_9px_#0000001a]',
+  },
+] as const;
+---
+
+<!--
+  .features-section: bg-surface-two rounded-16 bg-features-bg bg-no-repeat bg-[position:50%_-200px]
+  .features-wrapper: flex flex-col gap-40
+  .features-block: grid grid-cols-2 max-479:grid-cols-1
+    sticky top-100 max-479:static rounded-8 overflow-hidden
+    shadow-[0_4px_8px_#464d321a]
+  .features-content-block: bg-surface-white p-60 max-767:p-20
+  .features-icon-block: w-50 h-50 bg-brand-primary rounded-full flex center
+  h3: mt-16 mb-16
+  image area: per-card Tailwind classes from imgLayout[]
+-->
+<section
+  class="bg-surface-two rounded-16 bg-no-repeat bg-[position:50%_-200px]"
+  style={`background-image: url(${getImageSrc('features-bg.webp')})`}
+  aria-labelledby="features-heading"
+>
+  <div class="section-gap max-991:py-80 max-767:py-60">
+    <div class="main-container">
+
+      <div class="flex flex-col items-center gap-16 text-center mb-60 max-991:mb-40">
+        <h2 class="m-0 text-h2 max-767:text-[30px] 2xl:text-[56px]" id="features-heading" data-fade-scale>{features.heading}</h2>
+        <p class="m-0 max-w-480 min-1440:max-w-550" data-fade-scale>
+          {features.subheading}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-40">
+        {features.items.map((feature, i) => {
+          const layout = imgLayout[i];
+          return (
+            <article
+              class="grid grid-cols-2 max-767:grid-cols-1 sticky top-100 max-767:static rounded-8 overflow-hidden shadow-[0_4px_8px_#464d321a]"
+              data-fade-scale
+            >
+              <!-- Content block -->
+              <div class="bg-surface-white p-60 max-991:p-20">
+                <div class="w-50 h-50 bg-brand-primary rounded-full flex items-center justify-center">
+                  <img
+                    src={getImageSrc(feature.icon)}
+                    alt=""
+                    width="24"
+                    height="24"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 class="mt-16 mb-16">{feature.title}</h3>
+                <p class="m-0">{feature.description}</p>
+              </div>
+
+              <!-- Image area -->
+              <div
+                class={layout.area}
+                style={`background-color: ${feature.imageBg};`}
+              >
+                <img
+                  src={getImageSrc(feature.images.main)}
+                  alt={feature.title}
+                  loading="lazy"
+                  class={layout.main}
+                />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,477 @@
+---
+import { nav } from '../data/nav';
+import { site } from '../data/site';
+import { getImageSrc } from '../utils/imageMap';
+
+const currentPath = Astro.url.pathname;
+
+const chevronIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none" aria-hidden="true">
+  <path d="M12.2797 1.13417L7.93306 5.48083C7.41973 5.99417 6.57973 5.99417 6.06639 5.48083L1.71973 1.13417" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const hamburgerIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+  <path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<!-- Absolute header — .header: position: absolute; inset: 0% 0% auto; padding-top: 32px -->
+<header class="pt-32 absolute top-0 left-0 right-0 z-999 max-767:px-10">
+  <div class="main-container">
+    <!--
+      navbar-container (.navbar-container):
+        bg-white, rounded-100, px-8 py-10, shadow-lg, z-999
+      navbar-wrapper (.navbar-wrapper):
+        flex, justify-between, items-center, position: relative
+    -->
+    <div
+      class="relative flex items-center justify-between bg-surface-white rounded-100 px-8 py-10 shadow-lg"
+      role="banner"
+    >
+
+      <!-- Logo — z-10 so it layers above the absolutely-positioned nav -->
+      <a href="/" class="z-10 flex-shrink-0 flex items-center" aria-label="Go to homepage">
+        <img
+          src={getImageSrc(site.logo.light)}
+          alt={site.logo.alt}
+          width="auto"
+          height="auto"
+          loading="eager"
+          class="block max-w-172"
+        />
+      </a>
+
+      <!--
+        Desktop nav (.nav-menu):
+          position: absolute; left: 0; right: 0 → centered in full pill width
+          flex justify-center items-center
+          pointer-events-none on container prevents blocking logo/CTA clicks
+      -->
+      <nav
+        class="hidden min-992:flex absolute left-0 right-0 justify-center items-center pointer-events-none"
+        aria-label="Main navigation"
+      >
+        <ul class="flex items-center gap-8 list-none m-0 p-0 pointer-events-auto" role="list">
+          {nav.links.map((link) => (
+            <li class="relative">
+
+              {/* Dropdown item */}
+              {link.dropdown ? (
+                <div class="relative" data-dropdown-trigger={link.label}>
+                  <button
+                    class:list={[
+                      'nav-trigger flex items-center gap-8 px-12 text-nav text-brand-secondary-one bg-transparent border-0 cursor-pointer transition-colors duration-300 hover:text-brand-secondary-two leading-none',
+                      currentPath.startsWith(link.href ?? '/xxx') && link.href !== '#'
+                        ? 'text-brand-secondary-two'
+                        : '',
+                    ]}
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    {link.label}
+                    <span class="flex items-center justify-center" set:html={chevronIcon} />
+                  </button>
+
+                  <!-- Dropdown list: bg-brand-secondary-one, rounded-8, min-w-180, mt-20, shadow-nav -->
+                  <nav
+                    data-dropdown={link.label}
+                    class="hidden absolute top-full left-0 mt-20 bg-brand-secondary-one rounded-8 min-w-180 overflow-hidden z-1000 shadow-nav"
+                    aria-label={`${link.label} submenu`}
+                  >
+                    <div class="py-14 px-24">
+                      {link.dropdown.map((item) => (
+                        <a
+                          href={item.href}
+                          class:list={[
+                            'flex items-center py-4 text-body font-normal text-ink-white no-underline transition-colors duration-400 hover:text-brand-primary',
+                            currentPath === item.href ? 'text-brand-primary' : '',
+                          ]}
+                          aria-current={currentPath === item.href ? 'page' : undefined}
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  </nav>
+                </div>
+
+              /* Mega-menu item */
+              ) : link.megaMenu ? (
+                <div class="relative" data-dropdown-trigger={link.label}>
+                  <button
+                    class="nav-trigger flex items-center gap-8 px-12 text-nav text-brand-secondary-one bg-transparent border-0 cursor-pointer transition-colors duration-300 hover:text-brand-secondary-two leading-none"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    {link.label}
+                    <span class="flex items-center justify-center" set:html={chevronIcon} />
+                  </button>
+
+                  <!--
+                    Mega menu: 2-column panel layout
+                    panels[0] = left column, panels[1] = right column
+                    groups stacked vertically within each panel
+                  -->
+                  <nav
+                    data-dropdown={link.label}
+                    class="hidden absolute top-full mt-20 bg-brand-secondary-one rounded-8 overflow-hidden z-1000 shadow-nav -left-240"
+                    aria-label={`${link.label} submenu`}
+                  >
+                    <div class="flex gap-40 py-35 px-40">
+                      {link.megaMenu.panels.map((panel) => (
+                        <div class="flex flex-col gap-35 min-w-180">
+                          {panel.map((col) => (
+                            <div class="flex flex-col">
+                              <span class="text-card-num font-medium text-brand-primary mb-16 block leading-tight">
+                                {col.heading}
+                              </span>
+                              {col.links.map((item) => (
+                                <a
+                                  href={item.href}
+                                  class:list={[
+                                    'flex items-center py-4 text-body font-normal text-ink-white no-underline transition-colors duration-300 hover:text-brand-primary',
+                                    currentPath === item.href ? 'text-brand-primary' : '',
+                                  ]}
+                                  aria-current={currentPath === item.href ? 'page' : undefined}
+                                >
+                                  {item.label}
+                                </a>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </nav>
+                </div>
+
+              /* Plain link */
+              ) : (
+                <a
+                  href={link.href}
+                  class:list={[
+                    'px-10 text-nav font-medium text-brand-secondary-one no-underline transition-colors duration-300 hover:text-brand-secondary-two inline-block',
+                    currentPath === link.href ? 'text-brand-secondary-two' : '',
+                  ]}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              )}
+
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!--
+        Right group — z-10 so it layers above the absolutely-positioned nav
+        Contains: CTA button (desktop) + hamburger (mobile)
+      -->
+      <div class="flex items-center z-10">
+
+        <!-- CTA button (desktop only) -->
+        <a
+          href={nav.cta.href}
+          class="group hidden min-992:inline-flex items-center justify-between bg-brand-secondary-one text-ink-white rounded-100 p-4 font-medium leading-none no-underline shadow-sm overflow-hidden flex-shrink-0"
+        >
+          <!-- button-content-block: pl-20 pr-16 -->
+          <span class="flex items-center justify-center pl-20 pr-16">
+            <!-- button-text: mt-2 for optical vertical alignment -->
+            <span class="text-[20px] text-capitalize mt-0">{nav.cta.label}</span>
+          </span>
+          <!-- button-icon-block: 42px → w-40 h-40 (closest token), lime circle -->
+          <span
+            class="flex items-center justify-center w-40 h-40 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0 overflow-hidden transition-colors duration-300 group-hover:bg-surface-white"
+            set:html={arrowIcon}
+          />
+        </a>
+
+        <!--
+          Hamburger (.menu-button):
+            desktop: hidden (min-992:hidden)
+            mobile: dark circle, p-12, rounded-full
+            open state: bg-brand-primary text-brand-secondary-one
+        -->
+        <button
+          id="hamburger"
+          class="min-992:hidden flex items-center justify-center p-12 bg-brand-secondary-one text-ink-white rounded-full border-0 cursor-pointer transition-colors duration-300"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          set:html={hamburgerIcon}
+        />
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!--
+  Mobile overlay — sits above page, below sidebar
+  Fades in when menu opens; click closes menu
+-->
+<div
+  id="mobile-overlay"
+  class="hidden fixed inset-0 z-998 bg-brand-secondary-one/20 min-992:hidden"
+  aria-hidden="true"
+></div>
+
+<!--
+  Mobile sidebar (.nav-menu-wrapper at max-991):
+    position: fixed; top:0; left:0; z-index:99
+    width: 300px; min-height: 115vh; overflow: auto
+    padding: 40px 20px; bg: white; shadow
+    Slide animation: -translate-x-full → translate-x-0
+-->
+<aside
+  id="mobile-menu"
+  class="fixed top-0 left-0 z-1000 w-300 min-h-screen max-h-screen overflow-auto bg-surface-white py-40 px-20 shadow-lg -translate-x-full transition-transform duration-400 ease-in-out min-992:hidden"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
+  <!-- Mobile brand logo + close button -->
+  <div class="flex items-center justify-between mb-40">
+    <a href="/" class="inline-flex items-center">
+      <img
+        src={getImageSrc(site.logo.light)}
+        alt={site.logo.alt}
+        width="140"
+        height="38"
+        loading="eager"
+        class="block w-auto"
+      />
+    </a>
+    <button
+      id="mobile-menu-close"
+      class="flex items-center justify-center w-36 h-36 rounded-full bg-surface-one text-brand-secondary-one border-0 cursor-pointer transition-colors duration-300 hover:bg-brand-secondary-one hover:text-ink-white flex-shrink-0"
+      aria-label="Close menu"
+    >
+      <svg width="13" height="13" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile nav list — flex-col gap-20 -->
+  <ul class="flex flex-col gap-20 list-none m-0 p-0" role="list">
+    {nav.links.map((link) => (
+      <li>
+
+        {/* Mobile dropdown */}
+        {link.dropdown ? (
+          <div data-mobile-accordion>
+            <button
+              class="flex items-center justify-between w-full px-10 py-4 text-nav font-medium text-brand-secondary-one bg-transparent border-0 cursor-pointer text-left"
+              aria-expanded="false"
+              data-mobile-accordion-trigger
+            >
+              {link.label}
+              <svg class="w-16 h-16 transition-transform duration-300 flex-shrink-0" data-mobile-accordion-chevron viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <!-- Mobile dropdown list: hidden by default -->
+            <div class="hidden mt-10 bg-brand-secondary-one rounded-8 overflow-hidden shadow-nav" data-mobile-accordion-panel>
+              <div class="py-14 px-24">
+                {link.dropdown.map((item) => (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'flex items-center gap-12 py-4 text-body font-normal text-ink-white no-underline transition-colors duration-400 hover:text-brand-primary',
+                      currentPath === item.href ? 'text-brand-primary' : '',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        /* Mobile mega-menu */
+        ) : link.megaMenu ? (
+          <div data-mobile-accordion>
+            <button
+              class="flex items-center justify-between w-full px-10 py-4 text-nav font-medium text-brand-secondary-one bg-transparent border-0 cursor-pointer text-left"
+              aria-expanded="false"
+              data-mobile-accordion-trigger
+            >
+              {link.label}
+              <svg class="w-16 h-16 transition-transform duration-300 flex-shrink-0" data-mobile-accordion-chevron viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <!-- Mega menu: hidden by default -->
+            <div class="hidden mt-10 bg-brand-secondary-one rounded-8 min-w-260 max-h-300 overflow-auto shadow-nav" data-mobile-accordion-panel>
+              <div class="flex flex-col gap-16 p-20">
+                {link.megaMenu.panels.flat().map((col) => (
+                  <div class="flex flex-col">
+                    <span class="text-card-num font-medium text-brand-primary mb-16 block leading-tight">
+                      {col.heading}
+                    </span>
+                    {col.links.map((item) => (
+                      <a
+                        href={item.href}
+                        class:list={[
+                          'flex items-center gap-12 py-4 text-body font-normal text-ink-white no-underline transition-colors duration-300 hover:text-brand-primary',
+                          currentPath === item.href ? 'text-brand-primary' : '',
+                        ]}
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        /* Mobile plain link */
+        ) : (
+          <a
+            href={link.href}
+            class:list={[
+              'block px-10 py-8 text-nav font-medium text-brand-secondary-one no-underline rounded-8 transition-colors duration-300 hover:text-brand-secondary-two',
+              currentPath === link.href ? 'text-brand-secondary-two' : '',
+            ]}
+            aria-current={currentPath === link.href ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        )}
+
+      </li>
+    ))}
+
+    <!-- Mobile CTA — nav-button-block: mt-30, justify-start -->
+    <li class="mt-30">
+      <a
+        href={nav.cta.href}
+        class="inline-flex items-center justify-between gap-8 bg-brand-secondary-one text-ink-white rounded-100 p-4 font-medium leading-none no-underline"
+      >
+        <span class="flex items-center px-20 text-nav font-medium">{nav.cta.label}</span>
+        <span
+          class="flex items-center justify-center w-40 h-40 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0"
+          set:html={arrowIcon}
+        />
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<script>
+  const hamburger = document.getElementById('hamburger') as HTMLButtonElement | null;
+  const mobileMenu = document.getElementById('mobile-menu') as HTMLElement | null;
+  const overlay    = document.getElementById('mobile-overlay') as HTMLElement | null;
+
+  const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable(): HTMLElement[] {
+    return mobileMenu ? Array.from(mobileMenu.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
+  }
+
+  function trapFocus(e: KeyboardEvent): void {
+    const focusable = getFocusable();
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.key === 'Tab') {
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    if (e.key === 'Escape') closeMenu();
+  }
+
+  function openMenu(): void {
+    mobileMenu?.classList.remove('-translate-x-full');
+    mobileMenu?.classList.add('translate-x-0');
+    mobileMenu?.setAttribute('aria-hidden', 'false');
+    overlay?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    hamburger?.setAttribute('aria-expanded', 'true');
+    hamburger?.classList.remove('bg-brand-secondary-one', 'text-ink-white');
+    hamburger?.classList.add('bg-brand-primary', 'text-brand-secondary-one');
+    document.addEventListener('keydown', trapFocus);
+    // Delay focus so sidebar transition doesn't fight it
+    setTimeout(() => getFocusable()[0]?.focus(), 50);
+  }
+
+  function closeMenu(): void {
+    mobileMenu?.classList.add('-translate-x-full');
+    mobileMenu?.classList.remove('translate-x-0');
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+    overlay?.classList.add('hidden');
+    document.body.style.overflow = '';
+    hamburger?.setAttribute('aria-expanded', 'false');
+    hamburger?.classList.add('bg-brand-secondary-one', 'text-ink-white');
+    hamburger?.classList.remove('bg-brand-primary', 'text-brand-secondary-one');
+    document.removeEventListener('keydown', trapFocus);
+    hamburger?.focus();
+  }
+
+  hamburger?.addEventListener('click', () => {
+    mobileMenu?.getAttribute('aria-hidden') === 'false' ? closeMenu() : openMenu();
+  });
+
+  document.getElementById('mobile-menu-close')?.addEventListener('click', closeMenu);
+  overlay?.addEventListener('click', closeMenu);
+
+  // Desktop dropdown toggles
+  document.querySelectorAll('[data-dropdown-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id  = (trigger as HTMLElement).getAttribute('data-dropdown-trigger');
+      const dd  = document.querySelector(`[data-dropdown="${id}"]`);
+      const isOpen = !dd?.classList.contains('hidden');
+
+      // Close all
+      document.querySelectorAll('[data-dropdown]').forEach((d) => d.classList.add('hidden'));
+      document.querySelectorAll('[data-dropdown-trigger] button').forEach((b) =>
+        b.setAttribute('aria-expanded', 'false')
+      );
+
+      if (!isOpen) {
+        dd?.classList.remove('hidden');
+        trigger.querySelector('button')?.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Close dropdowns on outside click
+  document.addEventListener('click', () => {
+    document.querySelectorAll('[data-dropdown]').forEach((d) => d.classList.add('hidden'));
+    document.querySelectorAll('[data-dropdown-trigger] button').forEach((b) =>
+      b.setAttribute('aria-expanded', 'false')
+    );
+  });
+
+  // Mobile accordion toggles
+  document.querySelectorAll('[data-mobile-accordion-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const accordion = trigger.closest('[data-mobile-accordion]');
+      const panel = accordion?.querySelector('[data-mobile-accordion-panel]') as HTMLElement | null;
+      const chevron = accordion?.querySelector('[data-mobile-accordion-chevron]') as HTMLElement | null;
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      if (isOpen) {
+        panel?.classList.add('hidden');
+        trigger.setAttribute('aria-expanded', 'false');
+        chevron?.classList.remove('rotate-180');
+      } else {
+        panel?.classList.remove('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        chevron?.classList.add('rotate-180');
+      }
+    });
+  });
+</script>

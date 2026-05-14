@@ -1,0 +1,98 @@
+---
+import { blogPosts } from '../../data/blog-posts';
+import { getImageSrc } from '../../utils/imageMap';
+
+const posts = blogPosts.slice(0, 2);
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const readMoreIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20 12L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 7C15 7 20 10.6824 20 12C20 13.3176 15 17 15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<section class="section-gap bg-surface-two rounded-16" aria-labelledby="blog-heading">
+  <div class="main-container">
+
+    <!-- Section header: h2 left | CTA button right -->
+    <div class="flex items-center justify-between gap-16 mb-60 max-767:mb-40 max-767:flex-col max-767:items-start" data-fade-scale>
+      <h2
+        id="blog-heading"
+        class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-heading mt-0 mb-0"
+      >
+        Related Articles
+      </h2>
+
+      <!-- Primary CTA button -->
+      <a
+        href="/blog-grid"
+        class="inline-flex items-center justify-between rounded-100 p-4 font-medium leading-none no-underline shadow-sm overflow-hidden bg-brand-secondary-one text-ink-white flex-shrink-0"
+      >
+        <span class="flex items-center pl-20 pr-16 text-body">View All Articles</span>
+        <span
+          class="flex items-center justify-center w-42 h-42 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0 overflow-hidden"
+          set:html={arrowIcon}
+        />
+      </a>
+    </div>
+
+    <!-- Blog grid: 2-col → 1-col at max-479 -->
+    <div class="grid grid-cols-2 gap-24 max-767:grid-cols-1" data-stagger>
+      {posts.map((post) => (
+        <article
+          class="group border border-solid border-border bg-surface-white rounded-8 overflow-hidden transition-colors duration-300 hover:border-border-dark hover:bg-brand-secondary-two"
+          data-stagger-item
+        >
+          <!-- Thumbnail: clips scaled image -->
+          <a href={`/blog/${post.slug}`} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+            <img
+              src={getImageSrc(post.image)}
+              alt={post.title}
+              width="600"
+              height="360"
+              loading="lazy"
+              class="w-full h-auto block transition-transform duration-300 group-hover:scale-110"
+            />
+          </a>
+
+          <!-- Content -->
+          <div class="p-20 min-1280:p-32 transition-colors duration-300">
+            <!-- Date -->
+            <div class="text-nav font-medium text-ink-body mb-12 transition-colors duration-300 group-hover:text-ink-white">
+              {post.date}
+            </div>
+
+            <!-- Title link -->
+            <a href={`/blog/${post.slug}`} class="no-underline hover:underline hover:decoration-white">
+              <h3 class="text-h3 lg:text-[32px] font-medium text-ink-heading mt-0 mb-0 transition-colors duration-300 group-hover:text-ink-white">
+                {post.title}
+              </h3>
+            </a>
+
+            <!-- Excerpt -->
+            <p class="text-body text-ink-body mt-16 mb-16 transition-colors duration-300 group-hover:text-ink-white">
+              {post.excerpt}
+            </p>
+
+            <!-- Divider -->
+            <div class="bg-border w-full h-px mb-24 transition-colors duration-300 group-hover:bg-border-white group-hover:opacity-30"></div>
+
+            <!-- Read more -->
+            <a
+              href={`/blog/${post.slug}`}
+              class="inline-flex items-center gap-8 font-medium text-brand-icon-highlight no-underline transition-colors duration-300 group-hover:text-ink-white"
+            >
+              <span>Read More</span>
+              <span class="leading-[1]" set:html={readMoreIcon} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

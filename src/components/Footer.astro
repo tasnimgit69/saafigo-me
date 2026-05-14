@@ -1,0 +1,182 @@
+---
+import { site } from '../data/site';
+import { footer } from '../data/footer';
+import { getImageSrc } from '../utils/imageMap';
+
+const currentPath = Astro.url.pathname;
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+  <path d="M7.57129 22.4275L22.4284 7.57031" stroke="currentColor" stroke-width="2.47619" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.3572 7.57031L22.4286 7.57031V19.6417" stroke="currentColor" stroke-width="2.47619" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const marqueeItems = ['Get in Touch', 'Get in Touch', 'Get in Touch', 'Get in Touch', 'Get in Touch', 'Get in Touch'];
+---
+
+<footer class="bg-surface-white">
+  <div class="main-container">
+
+    <!-- Upper block: info columns + bg image -->
+    <div
+      class="pt-100 min-1280:pt-130 max-991:pt-80 max-767:pt-60"
+      style={`background-image: url(${getImageSrc('footer-bg.webp')}); background-position: 50% 0; background-repeat: no-repeat; background-size: auto;`}
+    >
+
+      <!-- Info row: left block | absolute-centered logo | right block -->
+      <div class="flex items-center justify-between relative max-767:grid max-767:grid-cols-1 max-767:gap-40">
+
+        <!-- Left block: Follow us + Address -->
+        <div class="flex flex-col gap-32 max-w-230 max-991:max-w-200 max-991:gap-24 max-767:max-w-none">
+          <div>
+            <div class="text-body font-medium text-ink-heading mb-6">Follow us</div>
+            <div class="flex items-center gap-5 flex-wrap">
+              <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer"
+                class="text-body text-ink-body no-underline transition-colors duration-300 hover:text-ink-heading">
+                Instagram
+              </a>
+              <span class="block w-px h-16 bg-ink-body" aria-hidden="true"></span>
+              <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer"
+                class="text-body text-ink-body no-underline transition-colors duration-300 hover:text-ink-heading">
+                Facebook
+              </a>
+              <span class="block w-px h-16 bg-ink-body" aria-hidden="true"></span>
+              <a href={site.socials.twitter} target="_blank" rel="noopener noreferrer"
+                class="text-body text-ink-body no-underline transition-colors duration-300 hover:text-ink-heading">
+                Twitter
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-body font-medium text-ink-heading mb-6">Address</div>
+            <p class="text-body text-ink-body mb-0">{site.contact.address}</p>
+          </div>
+        </div>
+
+        <!-- Center logo: absolute on desktop, static in grid on mobile -->
+        <a
+          href="/"
+          class="absolute left-0 right-0 mx-auto max-w-270 max-991:max-w-200 max-767:static max-767:max-w-none max-767:mx-0"
+          aria-label="Saafigo home"
+        >
+          <img
+            src={getImageSrc(site.logo.footer)}
+            alt={site.logo.alt}
+            width="270"
+            height="auto"
+            loading="lazy"
+            class="w-270 max-991:w-200 block"
+          />
+        </a>
+
+        <!-- Right block: Email + Phone -->
+        <div class="flex flex-col gap-32 max-w-230 max-991:max-w-200 max-991:gap-24 max-479:max-w-none">
+          <div>
+            <div class="text-body font-medium text-ink-heading mb-6">Email</div>
+            <div class="flex flex-col gap-5">
+              <a href={`mailto:${site.contact.email}`}
+                class="text-body text-ink-body no-underline transition-colors duration-300 hover:text-ink-heading">
+                {site.contact.email}
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-body font-medium text-ink-heading mb-6">Phone</div>
+            <div class="flex flex-col gap-5">
+              {site.contact.phone.map((num) => (
+                <a href={`tel:${num}`}
+                  class="text-body text-ink-body no-underline transition-colors duration-300 hover:text-ink-heading">
+                  {num}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer nav links -->
+      <nav aria-label="Footer navigation" class="mt-60 min-1280:mt-80 max-767:mt-40">
+        <ul class="flex flex-wrap items-center justify-center list-none m-0 p-0">
+          {footer.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'inline-block px-16 py-4 text-sm font-medium text-ink-heading no-underline transition-colors duration-300',
+                  currentPath === link.href ? 'text-brand-secondary-two' : ''
+                ]}
+                aria-current={currentPath === link.href ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Lower block: marquee -->
+    <div class="pt-60 pb-60 min-1280:pt-80 min-1280:pb-80 max-767:pt-40 max-767:pb-40 relative overflow-hidden">
+
+      <!-- Top border band -->
+      <div class="w-full pt-12 border-t border-b border-solid border-black/[.15]" aria-hidden="true"></div>
+
+      <!-- Marquee wrapper -->
+      <div class="flex items-center justify-center gap-45 max-767:gap-30 my-45 max-991:my-30" aria-hidden="true">
+
+        <!-- Left marquee (scrolls left) -->
+        <div class="flex-1 overflow-hidden">
+          <div class="marquee-track">
+            {marqueeItems.map((text) => (
+              <span class="text-marquee min-1280:text-marquee-lg max-991:text-marquee-sm max-767:text-marquee-xs text-ink-heading uppercase flex-none pr-45 max-767:pr-30">
+                {text}
+              </span>
+            ))}
+            {marqueeItems.map((text) => (
+              <span class="text-marquee min-1280:text-marquee-lg max-991:text-marquee-sm max-767:text-marquee-xs text-ink-heading uppercase flex-none pr-45 max-767:pr-30">
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Center CTA circle -->
+        <a
+          href={footer.marqueeLink}
+          class="w-100 h-100 max-767:w-70 max-767:h-70 bg-brand-primary text-brand-secondary-one rounded-full flex-none flex items-center justify-center z-10 transition-colors duration-300 hover:bg-brand-secondary-one hover:text-brand-primary no-underline"
+          aria-label="Contact us"
+          set:html={arrowIcon}
+        />
+
+        <!-- Right marquee (scrolls right) -->
+        <div class="flex-1 overflow-hidden">
+          <div class="marquee-track marquee-reverse">
+            {marqueeItems.map((text) => (
+              <span class="text-marquee min-1280:text-marquee-lg max-991:text-marquee-sm max-767:text-marquee-xs text-ink-heading uppercase flex-none pr-45 max-767:pr-30">
+                {text}
+              </span>
+            ))}
+            {marqueeItems.map((text) => (
+              <span class="text-marquee min-1280:text-marquee-lg max-991:text-marquee-sm max-767:text-marquee-xs text-ink-heading uppercase flex-none pr-45 max-767:pr-30">
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom border band -->
+      <div class="w-full pt-12 border-t border-b border-solid border-black/[.15]" aria-hidden="true"></div>
+
+      <!-- Fade overlay: white gradient on left/right edges -->
+      <div class="absolute inset-0 pointer-events-none bg-marquee-overlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center pb-15">
+      <p class="text-body text-ink-heading mb-0 leading-relaxed" set:html={site.copyright} />
+    </div>
+
+  </div>
+</footer>

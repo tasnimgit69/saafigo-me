@@ -1,0 +1,83 @@
+---
+import { cta } from '../data/cta';
+import { getImageSrc } from '../utils/imageMap';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  heading = cta.heading,
+  subheading = cta.subheading,
+  primaryLabel = cta.primaryButton.label,
+  primaryHref = cta.primaryButton.href,
+  secondaryLabel = cta.secondaryButton.label,
+  secondaryHref = cta.secondaryButton.href,
+} = Astro.props;
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<section
+  class="pt-100 min-1280:pt-130 max-991:pt-80 max-767:pt-60"
+  aria-label="Call to action"
+>
+  <div class="main-container">
+    <div
+      class="relative overflow-hidden rounded-8 p-80 max-991:py-60 max-991:px-40 max-767:py-40 max-767:px-30 max-479:px-16 bg-brand-secondary-two bg-bottom bg-no-repeat bg-cover"
+      style={`background-image: url(${getImageSrc('cta-bg.webp')});`}
+      data-fade-scale
+    >
+      <!-- Lime glow — decorative blur blob at top -->
+      <div
+        class="absolute left-0 right-0 mx-auto w-2/5 h-35 rounded-full bg-brand-primary"
+        style="top: -10px; filter: blur(75px);"
+        aria-hidden="true"
+      />
+
+      <!-- Content -->
+      <div class="relative flex flex-col items-center z-10">
+        <h2 class="text-h2 max-767:text-[30px] 2xl:text-[56px] text-ink-white text-center font-medium mt-0 mb-0">
+          {heading}
+        </h2>
+        <p class="text-body text-border text-center mt-16 mb-40 max-w-550 max-767:mb-24">
+          {subheading}
+        </p>
+
+        <!-- Button group -->
+        <div
+          class="inline-flex items-center gap-8 bg-surface-white rounded-100 p-8 max-479:rounded-16 max-479:flex-wrap max-479:py-16 max-479:justify-center"
+          style="box-shadow: inset 0 -16px 24px #94949480, inset 0 -4px 8px #67676773;"
+        >
+          <!-- Text link button -->
+          <a
+            href={primaryHref}
+            class="inline-flex items-center justify-center rounded-100 text-brand-secondary-one font-medium px-24 py-12 no-underline transition-colors duration-300 hover:bg-brand-secondary-one hover:text-ink-white"
+          >
+            {primaryLabel}
+          </a>
+
+          <!-- Secondary CTA button -->
+          <a
+            href={secondaryHref}
+            class="inline-flex items-center bg-brand-primary text-brand-secondary-one rounded-100 p-4 font-medium leading-none no-underline shadow-xs overflow-hidden"
+          >
+            <span
+              class="flex items-center justify-center w-42 h-42 rounded-full bg-brand-secondary-one text-ink-white flex-shrink-0"
+              set:html={arrowIcon}
+            />
+            <span class="flex items-center pl-16 pr-20">{secondaryLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

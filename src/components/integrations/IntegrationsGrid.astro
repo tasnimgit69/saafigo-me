@@ -1,0 +1,142 @@
+---
+import { integrationsPage } from '../../data/integrations';
+import { getImageSrc } from '../../utils/imageMap';
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20 12L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M15 7C15 7 20 10.6824 20 12C20 13.3176 15 17 15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>`;
+---
+
+<!-- 
+  .integration-section: bg-surface-two (#f9faf6); bg-image; rounded-16
+  .margin-y: my-16
+  .section-gap: py-100 -> max-991:py-80 -> max-767:py-60 -> min-1280:py-120
+-->
+<section
+  class="bg-surface-two rounded-16 my-16 relative overflow-hidden"
+  style={`background-image: url(${getImageSrc('features-bg.webp')}); background-position: 50% -200px; background-repeat: no-repeat; background-size: auto;`}
+  aria-labelledby="integrations-heading"
+>
+  <div class="py-100 max-991:py-80 max-767:py-60 min-1280:py-120">
+    <div class="main-container">
+
+      <!-- 
+        .section-title-wrapper: mb-60 -> max-767:mb-40 -> min-1280:mb-80
+        .section-title-block: flex col, items-center, gap-16, text-center
+      -->
+      <div class="mb-60 max-767:mb-40 min-1280:mb-80 flex flex-col items-center gap-16 text-center">
+        <h2 
+          id="integrations-heading" 
+          class="text-h2 min-1280:text-h2 min-1440:text-[56px] max-767:text-[30px] font-medium leading-[1.2] text-brand-secondary-one m-0"
+          data-fade-scale
+        >
+          {integrationsPage.heading}
+        </h2>
+        <p 
+          class="text-body min-1440:text-[20px] text-ink-body max-w-[600px] min-1440:max-w-[650px] m-0"
+          data-fade-scale
+        >
+          {integrationsPage.subheading}
+        </p>
+      </div>
+
+      <!-- 
+        .integration-list: grid 3-col, gap-24 -> max-991:2-col -> max-767:1-col
+        .integration-card-block: bg-surface-one, rounded-4, p-20 -> min-992:p-24, shadow-lg on hover
+      -->
+      <div 
+        class="grid grid-cols-3 max-991:grid-cols-2 max-767:grid-cols-1 gap-24" 
+        id="integrations-grid"
+      >
+        {integrationsPage.items.map((item) => (
+          <article 
+            class="bg-surface-one rounded-4 p-20 min-992:p-24 relative overflow-hidden transition-shadow duration-400 hover:shadow-lg flex flex-col"
+          >
+            <!-- .integration-icon-link-block -->
+            <a href={`/integrations/${item.slug}`} class="relative z-[2] mb-16 max-767:mb-20 inline-block w-fit">
+              <img 
+                src={getImageSrc(item.icon)} 
+                alt={`${item.title} Icon`} 
+                class="block w-[60px] h-[60px]"
+                loading="lazy" 
+              />
+            </a>
+
+            <!-- .integration-card-content-block -->
+            <div class="relative z-[2] flex flex-col flex-1">
+              <!-- .integration-title-link -->
+              <a href={`/integrations/${item.slug}`} class="mb-24 min-1440:mb-32 block no-underline group">
+                <h3 class="text-[24px] max-767:text-[22px] font-medium leading-[1.3] text-brand-secondary-one m-0 transition-colors duration-300 group-hover:text-brand-secondary-two">
+                  {item.title}
+                </h3>
+              </a>
+              <!-- .integration-summery -->
+              <p class="text-[18px] text-ink-body mt-0 mb-24 flex-1">
+                {item.description}
+              </p>
+              
+              <!-- .integration-read-more-link -->
+              <a 
+                href={`/integrations/${item.slug}`} 
+                class="inline-flex items-center gap-8 text-brand-secondary-two font-medium no-underline transition-colors duration-300 hover:text-brand-secondary-one group"
+              >
+                <span>View Integration</span>
+                <span class="flex items-center justify-center transition-transform duration-300 group-hover:translate-x-2" set:html={arrowIcon} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Animate heading area 
+    const fadeScaleElements = document.querySelectorAll('[data-fade-scale]');
+    fadeScaleElements.forEach((el) => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, scale: 0.9 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+          },
+        }
+      );
+    });
+
+    // Animate grid cards (staggered reveal)
+    const grid = document.getElementById('integrations-grid');
+    if (grid) {
+      const cards = grid.querySelectorAll('article');
+      gsap.fromTo(
+        Array.from(cards),
+        { opacity: 0, scale: 0.9 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.7,
+          ease: 'power2.out',
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 85%',
+          },
+        }
+      );
+    }
+  });
+</script>

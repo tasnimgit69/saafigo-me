@@ -1,0 +1,243 @@
+---
+import { pricing } from '../../data/pricing';
+import { getImageSrc } from '../../utils/imageMap';
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<section
+  class="section-gap bg-center bg-no-repeat bg-auto"
+  style={`background-image: url(${getImageSrc('features-bg.webp')});`}
+  aria-labelledby="pricing-heading"
+>
+  <div class="main-container">
+
+    <!-- Section header -->
+    <div class="mb-60 max-767:mb-40 min-1280:mb-80">
+      <div class="flex flex-col gap-16 text-center items-center" data-fade-scale>
+        <h2 id="pricing-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-heading m-0">
+          {pricing.heading}
+        </h2>
+        <p class="text-body text-ink-body m-0 max-w-full lg:max-w-690">
+          {pricing.subheading}
+        </p>
+      </div>
+    </div>
+
+    <!-- Tab container — pulled up 28px to reduce gap between header and toggle -->
+    <div class="-mt-28 flex flex-col items-center max-767:mt-0">
+
+      <!-- Tab toggle -->
+      <div
+        class="flex items-center bg-brand-secondary-one rounded-100 mb-60 p-4 shadow-sm max-991:mb-40"
+        role="tablist"
+        aria-label="Billing period"
+        data-fade-scale
+      >
+        <button
+          id="tab-monthly"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-monthly"
+          data-tab="monthly"
+          class="rounded-100 py-8 px-16 text-body border-0 cursor-pointer font-medium leading-none text-center transition-all duration-300 bg-brand-primary text-brand-secondary-one shadow-sm max-767:py-12 max-767:px-20 max-479:min-w-120"
+        >Monthly</button>
+        <button
+          id="tab-annually"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-annually"
+          data-tab="annually"
+          class="rounded-100 py-8 px-16 text-body border-0 bg-transparent cursor-pointer font-medium leading-none text-center transition-all duration-300 text-ink-white max-767:py-12 max-767:px-20 max-479:min-w-120"
+        >Annually</button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="w-full">
+
+        <!-- Monthly panel (default active) -->
+        <div id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" data-tab-content="monthly">
+          <div class="grid grid-cols-3 gap-24 max-991:grid-cols-2 max-767:grid-cols-1" data-stagger>
+            {pricing.plans.monthly.map((plan) => (
+              <article
+                class:list={[
+                  'rounded-8 py-30 px-20 min-1280:p-40 max-479:p-20 flex flex-col transition-shadow duration-400 relative hover:shadow-lg',
+                  plan.highlight
+                    ? 'bg-brand-secondary-two'
+                    : 'bg-surface-white border border-solid border-border'
+                ]}
+                data-stagger-item
+              >
+                <!-- Icon block -->
+                <div class:list={[
+                  'w-72 h-72 rounded-full flex flex-col items-center justify-center flex-shrink-0',
+                  plan.highlight ? 'bg-brand-icon-highlight' : 'bg-brand-primary'
+                ]}>
+                  <img src={getImageSrc(plan.icon)} alt="" width="36" height="36" loading="lazy" aria-hidden="true" />
+                </div>
+
+                <!-- Plan name -->
+                <h3 class:list={[
+                  'text-stat font-medium mt-24 mb-24 min-1280:text-card-num min-1280:mt-32 min-1280:mb-32',
+                  plan.highlight ? 'text-ink-white' : 'text-ink-heading'
+                ]}>
+                  {plan.name}
+                </h3>
+
+                <!-- Price -->
+                <div class:list={[
+                  'text-price font-medium text-[30px] mb-24 min-1280:mb-32',
+                  plan.highlight ? 'text-ink-white' : 'text-ink-heading'
+                ]}>
+                  {plan.price}<span class="text-body font-normal">/{plan.period}</span>
+                </div>
+
+                <!-- Features list -->
+                <ul class="flex flex-col gap-10 mb-24 p-0 list-none min-1280:mb-32 max-767:gap-16">
+                  {plan.features.map((f) => (
+                    <li class="flex items-start gap-12">
+                      <img
+                        src={plan.highlight ? getImageSrc('pricing-list-icon-highlight.svg') : getImageSrc('pricing-list-icon.svg')}
+                        alt=""
+                        width="24"
+                        height="24"
+                        loading="lazy"
+                        aria-hidden="true"
+                        class="flex-shrink-0 mt-2"
+                      />
+                      <span class:list={['text-nav leading-tight', plan.highlight ? 'text-border' : 'text-ink-body']}>
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- CTA button -->
+                <a
+                  href={plan.cta.href}
+                  class:list={[
+                    'inline-flex items-center justify-between rounded-100 p-4 font-medium leading-none no-underline mt-auto shadow-sm overflow-hidden',
+                    plan.highlight
+                      ? 'bg-surface-white text-brand-secondary-two'
+                      : 'bg-brand-secondary-one text-ink-white'
+                  ]}
+                >
+                  <span class="flex items-center px-20 font-medium text-body">{plan.cta.label}</span>
+                  <span
+                    class="flex items-center justify-center w-42 h-42 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0 overflow-hidden"
+                    set:html={arrowIcon}
+                  />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Annually panel (hidden by default) -->
+        <div id="panel-annually" role="tabpanel" aria-labelledby="tab-annually" data-tab-content="annually" class="hidden">
+          <div class="grid grid-cols-3 gap-24 max-991:grid-cols-2 max-767:grid-cols-1" data-stagger>
+            {pricing.plans.annually.map((plan) => (
+              <article
+                class:list={[
+                  'rounded-8 py-30 px-20 min-1280:p-40 max-479:p-20 flex flex-col transition-shadow duration-400 relative hover:shadow-lg',
+                  plan.highlight
+                    ? 'bg-brand-secondary-two'
+                    : 'bg-surface-white border border-solid border-border'
+                ]}
+                data-stagger-item
+              >
+                <div class:list={[
+                  'w-72 h-72 rounded-full flex flex-col items-center justify-center flex-shrink-0',
+                  plan.highlight ? 'bg-brand-icon-highlight' : 'bg-brand-primary'
+                ]}>
+                  <img src={getImageSrc(plan.icon)} alt="" width="36" height="36" loading="lazy" aria-hidden="true" />
+                </div>
+
+                <h3 class:list={[
+                  'text-stat font-medium mt-24 mb-24 min-1280:text-card-num min-1280:mt-32 min-1280:mb-32',
+                  plan.highlight ? 'text-ink-white' : 'text-ink-heading'
+                ]}>
+                  {plan.name}
+                </h3>
+
+                <div class:list={[
+                  'text-price font-medium min-1280:text-price-lg mb-24 min-1280:mb-32',
+                  plan.highlight ? 'text-ink-white' : 'text-ink-heading'
+                ]}>
+                  {plan.price}<span class="text-body font-normal">/{plan.period}</span>
+                </div>
+
+                <ul class="flex flex-col gap-10 mb-24 p-0 list-none min-1280:mb-32 max-767:gap-16">
+                  {plan.features.map((f) => (
+                    <li class="flex items-start gap-12">
+                      <img
+                        src={plan.highlight ? getImageSrc('pricing-list-icon-highlight.svg') : getImageSrc('pricing-list-icon.svg')}
+                        alt=""
+                        width="24"
+                        height="24"
+                        loading="lazy"
+                        aria-hidden="true"
+                        class="flex-shrink-0 mt-2"
+                      />
+                      <span class:list={['text-nav leading-tight', plan.highlight ? 'text-border' : 'text-ink-body']}>
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={plan.cta.href}
+                  class:list={[
+                    'inline-flex items-center justify-between rounded-100 p-4 font-medium leading-none no-underline mt-auto shadow-sm overflow-hidden',
+                    plan.highlight
+                      ? 'bg-surface-white text-brand-secondary-two'
+                      : 'bg-brand-secondary-one text-ink-white'
+                  ]}
+                >
+                  <span class="flex items-center font-medium px-20 text-body">{plan.cta.label}</span>
+                  <span
+                    class="flex items-center justify-center w-42 h-42 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0 overflow-hidden"
+                    set:html={arrowIcon}
+                  />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const ACTIVE = ['bg-brand-primary', 'text-brand-secondary-one', 'shadow-sm'];
+  const INACTIVE = ['bg-transparent', 'text-ink-white'];
+
+  document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+
+      document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((t) => {
+        const isActive = t.getAttribute('data-tab') === target;
+        t.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          t.classList.add(...ACTIVE);
+          t.classList.remove(...INACTIVE);
+        } else {
+          t.classList.remove(...ACTIVE);
+          t.classList.add(...INACTIVE);
+        }
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-tab-content]').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-tab-content') !== target);
+      });
+    });
+  });
+</script>

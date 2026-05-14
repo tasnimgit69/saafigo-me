@@ -1,0 +1,120 @@
+---
+import { faqs } from '../../data/faqs';
+
+const mid = Math.ceil(faqs.items.length / 2);
+const blockOne = faqs.items.slice(0, mid);
+const blockTwo = faqs.items.slice(mid);
+---
+
+<!--
+  faq-section-dark:
+    pb-100 (section-gap-bottom-large)
+  dark variant: bg-dark-bg cards, border-border-dark, white titles
+  2-col grid → 1-col @991
+  icon: minus/plus toggle (white stroke on border-dark circle)
+-->
+<section aria-labelledby="faq-dark-heading" class="pb-140 max-991:pb-80 max-767:pb-60" data-faq-section-dark>
+  <div class="main-container">
+
+    <!-- Section heading: left h2 + right description at desktop, stacked @991 -->
+    <div
+      class="flex items-center justify-between gap-16 mb-60 max-991:mb-40 max-991:flex-col max-991:items-start min-1280:mb-80"
+      data-fade-scale
+    >
+      <h2
+        id="faq-dark-heading"
+        class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white mt-0 mb-0 max-w-full min-992:max-w-480"
+      >
+        {faqs.heading}
+      </h2>
+      <p class="text-body text-dark-text m-0 max-w-full min-992:max-w-500 min-1280:max-w-500 min-1440:max-w-600">
+        {faqs.subheading}
+      </p>
+    </div>
+
+    <!-- FAQ grid: 2 col → 1 col @991 -->
+    <div class="grid grid-cols-2 gap-24 max-991:grid-cols-1" data-stagger>
+
+      <!-- Block 1 -->
+      <div class="flex flex-col gap-24">
+        {blockOne.map((item, i) => (
+          <div
+            class="relative overflow-hidden border border-solid border-border-dark bg-dark-bg rounded-16 p-24 max-991:p-20 max-479:px-16"
+            data-stagger-item
+          >
+            <button
+              class="w-full flex justify-between items-start gap-20 border-0 bg-transparent cursor-pointer p-0 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-dark-a-${i}`}
+            >
+              <span class="text-card-num leading-snug font-medium text-ink-white min-1280:text-h3 max-767:text-stat max-479:text-body max-479:font-medium">
+                {item.question}
+              </span>
+              <span class="min-w-32 min-h-32 rounded-full flex items-center justify-center border border-solid border-border-dark mt-5 max-767:mt-2 relative flex-shrink-0">
+                <span class="bg-dark-text w-14 h-2 rounded-100"></span>
+                <span class="bg-dark-text w-2 h-14 rounded-100 absolute" data-faq-dark-plus></span>
+              </span>
+            </button>
+            <div id={`faq-dark-a-${i}`} class="hidden">
+              <p class="text-body text-dark-text mb-0 mt-20 max-w-720">{item.answer}</p>
+            </div>
+            <!-- Decorative card shape -->
+            <div
+              class="absolute top-0 left-0 z-[-1] opacity-50 rounded-[830px] w-[55px] h-[830px] pointer-events-none"
+              style="background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+              aria-hidden="true"
+            ></div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Block 2 -->
+      <div class="flex flex-col gap-24">
+        {blockTwo.map((item, i) => (
+          <div
+            class="relative overflow-hidden border border-solid border-border-dark bg-dark-bg rounded-16 p-24 max-991:p-20 max-479:px-16"
+            data-stagger-item
+          >
+            <button
+              class="w-full flex justify-between items-start gap-20 border-0 bg-transparent cursor-pointer p-0 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-dark-b-${i}`}
+            >
+              <span class="text-card-num leading-snug font-medium text-ink-white min-1280:text-h3 max-767:text-stat max-479:text-body max-479:font-medium">
+                {item.question}
+              </span>
+              <span class="min-w-32 min-h-32 rounded-full flex items-center justify-center border border-solid border-border-dark mt-5 max-767:mt-2 relative flex-shrink-0">
+                <span class="bg-dark-text w-14 h-2 rounded-100"></span>
+                <span class="bg-dark-text w-2 h-14 rounded-100 absolute" data-faq-dark-plus></span>
+              </span>
+            </button>
+            <div id={`faq-dark-b-${i}`} class="hidden">
+              <p class="text-body text-dark-text mb-0 mt-20 max-w-720">{item.answer}</p>
+            </div>
+            <div
+              class="absolute top-0 left-0 z-[-1] opacity-50 rounded-[830px] w-[55px] h-[830px] pointer-events-none"
+              style="background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+              aria-hidden="true"
+            ></div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-section-dark] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const answerId = btn.getAttribute('aria-controls')!;
+      const answer = document.getElementById(answerId);
+      const plus = btn.querySelector<HTMLElement>('[data-faq-dark-plus]');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      answer?.classList.toggle('hidden', isOpen);
+      plus?.classList.toggle('hidden', !isOpen);
+    });
+  });
+</script>

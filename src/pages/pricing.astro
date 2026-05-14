@@ -1,0 +1,29 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PricingSection from '../components/home/PricingSection.astro';
+import TestimonialsSection from '../components/home/TestimonialsSection.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<PageLayout
+  title="Pricing — Saafigo"
+  description="Choose a plan that fits your business. Flexible monthly and annual pricing for every team size."
+>
+  <PageHero
+    breadcrumb="Pricing"
+    heading="Choose a Plan to"
+    headingHighlight="Get Started"
+    highlightShape="title-span-shape-pricing.svg"
+    highlightSmallPadding="max-767"
+  />
+
+  <PricingSection />
+  <TestimonialsSection />
+  <FAQSection
+    heading="Frequent Asked Questions"
+    subheading="Find clear answers to common questions about our services, processes, and support options."
+  />
+  <CTASection />
+</PageLayout>

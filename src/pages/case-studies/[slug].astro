@@ -1,0 +1,167 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { caseStudies } from '../../data/case-studies';
+import { Image } from 'astro:assets';
+import { getImageSrc, getImageMeta } from '../../utils/imageMap';
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const study = caseStudies.find((s) => s.slug === slug)!;
+
+const heroImage = study.detailImage ?? study.image;
+---
+
+<PageLayout
+  title={`${study.title} — Saafigo Case Studies`}
+  description={study.excerpt}
+  ogImage={study.image}
+>
+
+  <PageHero
+    breadcrumb="Case Study Details"
+    heading={study.title}
+    highlightSmallPadding="max-767"
+  />
+
+  <section class="section-gap bg-surface-two rounded-16 mt-16" aria-label="Case study detail">
+    <div class="main-container">
+
+      <!-- Main hero image -->
+      <div class="rounded-16 overflow-hidden mb-40 max-767:mb-24" data-fade-scale>
+        {getImageMeta(heroImage) ? (
+          <Image
+            src={getImageMeta(heroImage)!}
+            alt={study.title}
+            width={1200}
+            height={600}
+            loading="eager"
+            class="w-full h-auto object-cover"
+          />
+        ) : (
+          <img
+            src={getImageSrc(heroImage)}
+            alt={study.title}
+            width="1200"
+            height="600"
+            loading="eager"
+            class="w-full h-auto object-cover"
+          />
+        )}
+      </div>
+
+      <div class="case-study-details-content-wrap ml-0 mr-0 lg:ml-[30px] lg:mr-[30px] xl:ml-[100px] xl:mr-[100px]">
+        <!-- Info bar: Client | Date | Budget -->
+        <div
+          class="grid grid-cols-3 gap-0 bg-white shadow-[0_8px_60px_#2222220f] border border-border rounded-16 mb-[20px] lg:mb-[56px] max-767:grid-cols-1 max-767:mb-32"
+          data-fade
+        >
+          <!-- Client -->
+          <div class="flex text-center flex-col gap-12 px-32 py-28 border-r border-border max-767:border-r-0 max-767:border-b max-767:px-24 max-767:py-20">
+            <div class="inline-flex items-center gap-8 border border-solid border-border rounded-100 px-[22px] py-6 self-center">
+              <span class="text-brand-icon-highlight flex-none leading-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 25 24" fill="none">
+                  <path d="M6.34201 6.5C6.34201 5.70888 6.5766 4.93552 7.01613 4.27772C7.45566 3.61992 8.08037 3.10723 8.81127 2.80448C9.54218 2.50173 10.3464 2.42252 11.1224 2.57686C11.8983 2.7312 12.611 3.11216 13.1704 3.67157C13.7298 4.23098 14.1108 4.94372 14.2651 5.71964C14.4195 6.49556 14.3403 7.29983 14.0375 8.03074C13.7348 8.76164 13.2221 9.38635 12.5643 9.82588C11.9065 10.2654 11.1331 10.5 10.342 10.5C9.28114 10.5 8.26373 10.0786 7.51358 9.32843C6.76344 8.57828 6.34201 7.56087 6.34201 6.5ZM13.433 18.82C13.1681 18.5729 12.9793 18.2553 12.889 17.9045C12.7986 17.5536 12.8104 17.1843 12.923 16.84C13.0325 16.4909 13.2393 16.1803 13.5192 15.9448C13.7991 15.7092 14.1404 15.5583 14.503 15.51L15.753 15.33C15.753 15.33 15.953 15.311 16.013 15.19L16.413 14.39C16.445 14.3321 16.459 14.2659 16.453 14.2C16.4405 14.1436 16.4129 14.0918 16.373 14.05C15.8471 13.5212 15.2153 13.1096 14.5189 12.8425C13.8226 12.5753 13.0777 12.4586 12.333 12.5H8.33301C4.27301 12.5 2.83301 15.47 2.83301 18.02C2.83301 20.3 4.04301 21.5 6.33301 21.5H13.923C14.083 21.5 14.185 21.38 14.233 21.12L14.433 19.97C14.4437 19.9211 14.441 19.8701 14.4252 19.8226C14.4093 19.7751 14.3809 19.7327 14.343 19.7L13.433 18.82Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="text-[18px] text-ink-body font-medium">Client</span>
+            </div>
+            <span class="text-[22px] lg:text-[26px] text-ink-heading font-medium">{study.client}</span>
+          </div>
+
+          <!-- Date -->
+          <div class="flex text-center flex-col gap-12 px-32 py-28 border-r border-border max-767:border-r-0 max-767:border-b max-767:px-24 max-767:py-20">
+            <div class="inline-flex items-center gap-8 border border-border border-solid rounded-100 px-[22px] py-6 self-center">
+              <span class="text-brand-icon-highlight flex-none leading-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 25 24" fill="none">
+                  <path d="M19.2843 3.93262H17.6709V5.54601C17.6709 5.86869 17.402 6.0838 17.1331 6.0838C16.8642 6.0838 16.5953 5.86869 16.5953 5.54601V3.93262H7.99057V5.54601C7.99057 5.86869 7.72168 6.0838 7.45278 6.0838C7.18388 6.0838 6.91498 5.86869 6.91498 5.54601V3.93262H5.30159C4.4949 3.93262 3.90332 4.63175 3.90332 5.54601V7.48207H21.1128V5.54601C21.1128 4.63175 20.1448 3.93262 19.2843 3.93262ZM3.90332 8.61145V18.4531C3.90332 19.4212 4.4949 20.0665 5.35537 20.0665H19.3381C20.1986 20.0665 21.1666 19.3674 21.1666 18.4531V8.61145H3.90332ZM8.68971 17.6464H7.399C7.18388 17.6464 6.96876 17.4851 6.96876 17.2162V15.8717C6.96876 15.6566 7.1301 15.4415 7.399 15.4415H8.74349C8.95861 15.4415 9.17373 15.6028 9.17373 15.8717V17.2162C9.11995 17.4851 8.95861 17.6464 8.68971 17.6464ZM8.68971 12.8063H7.399C7.18388 12.8063 6.96876 12.6449 6.96876 12.376V11.0315C6.96876 10.8164 7.1301 10.6013 7.399 10.6013H8.74349C8.95861 10.6013 9.17373 10.7626 9.17373 11.0315V12.376C9.11995 12.6449 8.95861 12.8063 8.68971 12.8063ZM12.9921 17.6464H11.6476C11.4325 17.6464 11.2174 17.4851 11.2174 17.2162V15.8717C11.2174 15.6566 11.3787 15.4415 11.6476 15.4415H12.9921C13.2072 15.4415 13.4223 15.6028 13.4223 15.8717V17.2162C13.4223 17.4851 13.261 17.6464 12.9921 17.6464ZM12.9921 12.8063H11.6476C11.4325 12.8063 11.2174 12.6449 11.2174 12.376V11.0315C11.2174 10.8164 11.3787 10.6013 11.6476 10.6013H12.9921C13.2072 10.6013 13.4223 10.7626 13.4223 11.0315V12.376C13.4223 12.6449 13.261 12.8063 12.9921 12.8063ZM17.2945 17.6464H15.95C15.7348 17.6464 15.5197 17.4851 15.5197 17.2162V15.8717C15.5197 15.6566 15.6811 15.4415 15.95 15.4415H17.2945C17.5096 15.4415 17.7247 15.6028 17.7247 15.8717V17.2162C17.7247 17.4851 17.5634 17.6464 17.2945 17.6464ZM17.2945 12.8063H15.95C15.7348 12.8063 15.5197 12.6449 15.5197 12.376V11.0315C15.5197 10.8164 15.6811 10.6013 15.95 10.6013H17.2945C17.5096 10.6013 17.7247 10.7626 17.7247 11.0315V12.376C17.7247 12.6449 17.5634 12.8063 17.2945 12.8063Z" fill="#6A7350"/>
+                </svg>
+              </span>
+              <span class="text-[18px] text-ink-body font-medium">Date</span>
+            </div>
+            <span class="text-[22px] lg:text-[26px] text-ink-heading font-medium">{study.date ?? study.year}</span>
+          </div>
+
+          <!-- Budget -->
+          <div class="flex text-center flex-col gap-12 px-32 py-28 max-767:px-24 max-767:py-20">
+            <div class="inline-flex items-center gap-8 border border-border border-solid rounded-100 px-[22px] py-6 self-center">
+              <span class="text-brand-icon-highlight flex-none leading-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 25 24" fill="none">
+                  <path d="M16.4462 2.68683L15.5338 6.25535H9.4375L8.81574 4.782C8.66709 4.34265 8.99144 3.88987 9.45778 3.88987H11.7827C11.8841 3.88987 11.9787 3.8696 12.0666 3.83576V4.38999C12.0666 4.73467 12.2964 5.01175 12.5735 5.01175C12.8505 5.01175 13.0803 4.73467 13.0803 4.38999V1.8893C13.1345 1.86902 13.1885 1.8623 13.2493 1.8623H15.7838C16.2164 1.8623 16.5408 2.26104 16.4462 2.68683Z" fill="currentColor"/>
+                  <path d="M16.0899 7.26855H9.2469C8.89696 7.26855 8.61328 7.55223 8.61328 7.90217V8.66251C8.61328 9.01244 8.89696 9.29612 9.2469 9.29612H16.0899C16.4399 9.29612 16.7236 9.01244 16.7236 8.66251V7.90217C16.7236 7.55223 16.4399 7.26855 16.0899 7.26855Z" fill="currentColor"/>
+                  <path d="M20.8391 15.7176C20.3592 13.0952 18.21 11.1758 16.7569 10.1553C16.5406 10.2567 16.2973 10.3108 16.0473 10.3108H9.28867C9.03858 10.3108 8.79534 10.2567 8.57902 10.1553C7.12589 11.1758 4.97666 13.0952 4.49683 15.7176C3.69258 20.1309 5.86886 22.1382 12.6679 22.1382C19.5414 22.1382 21.6434 20.1309 20.8391 15.7176ZM12.5937 15.5148L12.9856 15.6094C13.7223 15.7987 14.236 16.4542 14.236 17.218V17.387C14.236 18.0764 13.7899 18.6576 13.1749 18.8739V19.3199C13.1749 19.5971 12.9451 19.8268 12.668 19.8268C12.3909 19.8268 12.1611 19.5971 12.1611 19.3199V18.8739C11.5461 18.6576 11.1 18.0764 11.1 17.387C11.1 17.1031 11.323 16.8801 11.6069 16.8801C11.884 16.8801 12.1138 17.1031 12.1138 17.387C12.1138 17.6911 12.3639 17.9412 12.668 17.9412C12.9721 17.9412 13.2222 17.6911 13.2222 17.387V17.218C13.2222 16.9206 13.0262 16.6705 12.7423 16.5962L12.3504 16.5016C11.6137 16.3124 11.1 15.6568 11.1 14.8931V14.7241C11.1 14.0347 11.5461 13.4535 12.1611 13.2372V12.7911C12.1611 12.514 12.3909 12.2842 12.668 12.2842C12.9451 12.2842 13.1749 12.514 13.1749 12.7911V13.2372C13.7899 13.4534 14.236 14.0347 14.236 14.7241C14.236 15.0079 14.013 15.231 13.7291 15.231C13.452 15.231 13.2222 15.0079 13.2222 14.7241C13.2222 14.4199 12.9721 14.1699 12.668 14.1699C12.3639 14.1699 12.1138 14.4199 12.1138 14.7241V14.8931C12.1138 15.1904 12.3097 15.4404 12.5937 15.5148Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="text-[18px] text-ink-body font-medium">Budget</span>
+            </div>
+            <span class="text-[22px] lg:text-[26px] text-ink-heading font-medium">{study.budget ?? '—'}</span>
+          </div>
+        </div>
+
+      <!-- Project Overviews -->
+      {study.projectOverview && study.projectOverview.length > 0 && (
+        <div class="mb-[20px] lg:mb-[48px] max-767:mb-32" data-fade>
+          <h2 class="text-[32px] text-ink-heading font-medium mt-0 mb-24 max-767:text-h3">Project Overviews</h2>
+          {study.projectOverview.map((para) => (
+            <p class="text-body text-ink-body leading-relaxed mt-0 mb-16 last:mb-0">{para}</p>
+          ))}
+        </div>
+      )}
+
+      <!-- Image gallery -->
+      {study.galleryImages && study.galleryImages.length > 0 && (
+        <div class="grid grid-cols-2 gap-24 mb-[20px] lg:mb-[48px] max-767:grid-cols-1 max-767:gap-16 max-767:mb-32" data-stagger>
+          {study.galleryImages.map((img) => (
+            <div class="rounded-16 overflow-hidden" data-stagger-item>
+              <img
+                src={getImageSrc(img)}
+                alt=""
+                aria-hidden="true"
+                width="580"
+                height="380"
+                loading="lazy"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <!-- Step by Step Projects -->
+      {study.stepByStep && (
+        <div class="mb-[20px] lg:mb-[48px] max-767:mb-32" data-fade>
+          <h2 class="text-[32px] text-ink-heading font-medium mt-0 mb-24 max-767:text-h3">Step by Step Projects</h2>
+          <p class="text-body text-ink-body leading-relaxed mt-0 mb-24">{study.stepByStep.intro}</p>
+          <ul class="flex flex-col gap-16 m-0 p-0 list-none">
+            {study.stepByStep.items.map((item) => (
+              <li class="flex items-center gap-12 text-body text-ink-body leading-relaxed">
+                <span class="flex-none w-20 h-20 rounded-full border-solid border-2 border-ink-heading flex items-center justify-center">
+                  <span class="w-8 h-8 rounded-full bg-ink-heading block"></span>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Other Specialty -->
+      {study.otherSpecialty && (
+        <div data-fade>
+          <h2 class="text-[32px] text-ink-heading font-medium mt-0 mb-24 max-767:text-h3">Other Specialty</h2>
+          <p class="text-body text-ink-body leading-relaxed mt-0 mb-0">{study.otherSpecialty}</p>
+        </div>
+      )}
+
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</PageLayout>

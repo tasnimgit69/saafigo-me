@@ -1,0 +1,200 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { blogPosts } from '../../../data/blog-posts';
+import { getImageSrc } from '../../../utils/imageMap';
+
+export function getStaticPaths() {
+  const authorMap = new Map<string, { name: string; slug: string; avatar: string }>();
+  for (const post of blogPosts) {
+    if (!authorMap.has(post.author.slug)) {
+      authorMap.set(post.author.slug, post.author);
+    }
+  }
+  return Array.from(authorMap.values()).map((author) => ({
+    params: { slug: author.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const author = blogPosts.find((p) => p.author.slug === slug)!.author;
+const posts = blogPosts.filter((p) => p.author.slug === slug);
+
+const readMoreIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20 12L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 7C15 7 20 10.6824 20 12C20 13.3176 15 17 15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<PageLayout
+  title={`${author.name} — Saafigo Blog`}
+  description={`Read all posts by ${author.name} on the Saafigo blog.`}
+>
+
+  <!-- breadcrumb-section with .center (items-center, text-center) -->
+  <section
+    class="rounded-16 min-h-465 pt-195 pb-70
+           [background-size:auto,auto,cover]
+           min-1280:min-h-510
+           max-991:min-h-0 max-991:pt-150 max-991:pb-50 max-991:[background-size:40%,auto,cover]
+           max-767:pt-130 max-767:pb-30"
+    style={`background-image: url(${getImageSrc('breadcrumb-bg-shape.svg')}), linear-gradient(#ebeee9b3, #ebeee9b3), url(${getImageSrc('hero-bg-image.webp')}); background-position: 100% 100%, 0 0, 0 0; background-repeat: no-repeat, repeat, repeat;`}
+    aria-label="Blog author"
+  >
+    <div class="main-container">
+      <!-- breadcrumb-content-block center: flex col, items-center, text-center, gap-24 -->
+      <div class="flex flex-col items-center text-center gap-24 min-1280:gap-32 min-1440:gap-40 max-767:gap-16">
+
+        <!-- breadcrumb-subtitle-block: animated width 0 → auto -->
+        <div
+          id="author-subtitle"
+          class="flex items-center justify-center overflow-hidden border-solid border-t-0 border-b-0 border-x border-brand-secondary-two max-767:px-8"
+          style="width: 0"
+        >
+          <span class="flex-none px-16 py-4 text-brand-secondary-two text-stat font-medium max-767:text-body">
+            Blog Author
+          </span>
+        </div>
+
+        <!-- blog-author-image: rounded-full, between subtitle and title -->
+        <img
+          src={getImageSrc(author.avatar)}
+          alt={author.name}
+          width="120"
+          height="120"
+          loading="eager"
+          class="w-[120px] h-[120px] rounded-full object-cover flex-shrink-0"
+        />
+
+        <!-- breadcrumb-title-block: max-w-850 → 1000 → 1150 -->
+        <div class="max-w-850 min-1280:max-w-1000 min-1440:max-w-1150">
+          <h1
+            id="author-heading"
+            class="mt-0 mb-0 text-ink-heading font-medium"
+            style="opacity: 0; transform: scale(0.92);"
+          >
+            {author.name}
+          </h1>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- blog-section margin-y-top: mt-16 + section-gap (py-100) -->
+  <section class="mt-16 bg-surface-two rounded-16 section-gap" aria-label={`Posts by ${author.name}`}>
+    <div class="main-container">
+
+      {posts.length === 0 ? (
+        <p class="text-body text-ink-body text-center py-60">No posts found.</p>
+      ) : (
+        <div
+          class="grid grid-cols-2 gap-24 max-767:grid-cols-1"
+          data-author-stagger
+        >
+          {posts.map((post) => (
+            <article
+              class="group border border-solid border-border bg-surface-white rounded-8 overflow-hidden transition-colors duration-300 hover:border-border-dark hover:bg-brand-secondary-two"
+              data-author-card
+              style="opacity: 0; transform: scale(0.9);"
+            >
+              <!-- Thumbnail -->
+              <a href={`/blog/${post.slug}`} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+                <img
+                  src={getImageSrc(post.image)}
+                  alt={post.title}
+                  width="600"
+                  height="360"
+                  loading="lazy"
+                  class="w-full h-auto block transition-transform duration-300 group-hover:scale-110"
+                />
+              </a>
+
+              <!-- Content -->
+              <div class="p-20 min-1280:p-32 transition-colors duration-300">
+
+                <!-- Date -->
+                <div class="text-nav font-medium text-ink-body mb-12 transition-colors duration-300 group-hover:text-ink-white">
+                  {post.date}
+                </div>
+
+                <!-- Title -->
+                <a href={`/blog/${post.slug}`} class="no-underline hover:underline hover:decoration-white">
+                  <h3 class="text-h3 lg:text-[32px] font-medium text-ink-heading mt-0 mb-0 transition-colors duration-300 group-hover:text-ink-white">
+                    {post.title}
+                  </h3>
+                </a>
+
+                <!-- Excerpt -->
+                <p class="text-body text-ink-body mt-16 mb-16 transition-colors duration-300 group-hover:text-ink-white">
+                  {post.excerpt}
+                </p>
+
+                <!-- Divider -->
+                <div class="bg-border w-full h-px mb-24 transition-colors duration-300 group-hover:opacity-20"></div>
+
+                <!-- Read More -->
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="inline-flex items-center gap-8 font-medium text-brand-icon-highlight no-underline transition-colors duration-300 group-hover:text-ink-white"
+                >
+                  <span>Read More</span>
+                  <span class="leading-[1]" set:html={readMoreIcon} />
+                </a>
+
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+    </div>
+  </section>
+
+  <CTASection />
+
+</PageLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const subtitleBlock = document.getElementById('author-subtitle');
+  if (subtitleBlock) {
+    gsap.to(subtitleBlock, {
+      width: 'auto',
+      duration: 0.8,
+      ease: 'power2.out',
+      delay: 0.3,
+    });
+  }
+
+  const heading = document.getElementById('author-heading');
+  if (heading) {
+    gsap.to(heading, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.7,
+      ease: 'power2.out',
+      delay: 0.5,
+    });
+  }
+
+  const grid = document.querySelector('[data-author-stagger]');
+  if (grid) {
+    const cards = grid.querySelectorAll('[data-author-card]');
+    gsap.fromTo(
+      cards,
+      { opacity: 0, scale: 0.9 },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.12,
+        scrollTrigger: { trigger: grid, start: 'top 85%' },
+      }
+    );
+  }
+</script>

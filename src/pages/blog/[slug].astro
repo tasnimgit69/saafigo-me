@@ -1,0 +1,128 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedPosts from '../../components/blog/RelatedPosts.astro';
+import { blogPosts } from '../../data/blog-posts';
+import { Image } from 'astro:assets';
+import { getImageSrc, getImageMeta } from '../../utils/imageMap';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = blogPosts.find((p) => p.slug === slug)!;
+
+const relatedPosts = blogPosts
+  .filter((p) => p.slug !== post.slug && p.category === post.category)
+  .slice(0, 3);
+
+const fallbackRelated = relatedPosts.length < 2
+  ? blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3)
+  : relatedPosts;
+---
+
+<PageLayout
+  title={`${post.title} — Saafigo Blog`}
+  description={post.excerpt}
+  ogImage={post.image}
+>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": post.title,
+    "description": post.excerpt,
+    "author": {
+      "@type": "Person",
+      "name": post.author.name
+    },
+    "datePublished": post.date,
+    "image": getImageSrc(post.detailImage ?? post.image),
+    "publisher": {
+      "@type": "Organization",
+      "name": "Saafigo",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "/images/favicon.png"
+      }
+    }
+  })} />
+
+  <PageHero
+    breadcrumb="Blog Details"
+    heading={post.title}
+  />
+
+  <section class="blog-details-section bg-surface-two rounded-16 mt-[15px]" aria-label="Blog post">
+    <div class="section-gap">
+      <div class="main-container mx-auto">
+        
+        <!-- Main image -->
+        <div class="mb-[30px] lg:mb-[64px] rounded-16 overflow-hidden" data-fade-scale>
+          {getImageMeta(post.detailImage ?? post.image) ? (
+            <Image
+              src={getImageMeta(post.detailImage ?? post.image)!}
+              alt={post.title}
+              width={760}
+              height={430}
+              loading="eager"
+              class="w-full h-auto rounded-16"
+            />
+          ) : (
+            <img
+              src={getImageSrc(post.detailImage ?? post.image)}
+              alt={post.title}
+              width="760"
+              height="430"
+              loading="eager"
+              class="w-full h-auto rounded-16"
+            />
+          )}
+        </div>
+
+        <!-- Author + date row (Moved to Top in Variant 2) -->
+        <div class="grid grid-cols-2 gap-24 pb-[24px] max-479:grid-cols-1 border border-solid border-border border-t-0 border-l-0 border-r-0" data-fade>
+          <div class="flex items-center gap-16">
+            <a href={`/blog/author/${post.author.slug}`} class="flex-shrink-0">
+              <img
+                src={getImageSrc(post.author.avatar)}
+                alt={post.author.name}
+                width="80"
+                height="80"
+                class="w-[80px] h-[80px] rounded-full object-cover"
+              />
+            </a>
+            <div>
+              <a href={`/blog/author/${post.author.slug}`} class="text-h4 text-ink-heading font-medium no-underline hover:text-brand-secondary-two transition-colors duration-300 block mb-4">
+                {post.author.name}
+              </a>
+              <p class="text-sm text-ink-body mb-0">Author</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-8 max-479:justify-start max-479:mt-0">
+            <span class="text-body text-ink-heading font-medium whitespace-nowrap">{post.readTime}</span>
+            <span class="text-ink-heading font-medium">-</span>
+            <span class="text-body text-ink-heading font-medium whitespace-nowrap">{post.date}</span>
+          </div>
+        </div>
+
+        
+
+        <!-- Blog content -->
+        <div class="blog-details" data-fade>
+          <Fragment set:html={post.content} />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Related posts -->
+  <RelatedPosts posts={fallbackRelated} />
+
+  <CTASection />
+</PageLayout>

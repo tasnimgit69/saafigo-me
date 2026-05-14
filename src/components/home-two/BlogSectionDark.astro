@@ -1,0 +1,140 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+import { blogPosts } from '../../data/blog-posts';
+
+const featured = blogPosts.slice(0, 3);
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const readMoreArrow = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M20 12L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 7C15 7 20 10.6824 20 12C20 13.3176 15 17 15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<!--
+  blog-section-dark 
+  section:              no CSS on blog-section-dark; inherits page-wrapper-dark bg (#0a0119)
+                        pb-100 (no explicit pt — FAQ above provides pb-100)
+  section-title-wrapper: mb-60 (base), mb-80 (@min-1280), mb-40 (@max-767)
+  section-title-container-with-button:
+                        flex, justify-between, align-center, gap-16
+                        flex-wrap @max-991
+  section-title-light:  color white
+  primary-button.bg-white:
+                        bg-surface-white; color brand-secondary-two; rounded-100; p-4;
+                        font-medium; leading-none; shadow-xs; overflow-hidden
+    button-content-block: pl-20 pr-16 (note: NOT pl-16 pr-20)
+    button-icon-block.secondary: bg-brand-secondary-one; text-ink-white; w-42 h-42; rounded-full
+  blog-grid:            grid 3-col gap-24; 2-col @max-991; 1-col @max-767
+  blog-card-block-dark: z-1; border border-border-dark; bg-dark-bg; rounded-16; p-16; flex col;
+                        p-24 @min-1280; relative; overflow-hidden
+  blog-thumbnail-link-dark: rounded-8; block; overflow-hidden
+  blog-thumbnail-dark:  rounded-8
+  blog-card-dark-content-block: mt-16; px-16 @max-479 (extra inner padding at very small)
+  blog-date-light:      color dark-text; mb-16; text-body; font-medium
+  blog-card-title-light: color white; font-size 24px (base); 26px @min-1280
+                         hover: color brand-primary; transition color .3s
+  blog-card-line-dark:  bg #9fa8874d; w-full; h-1px; mt-16 mb-24
+  blog-read-more-primary-link:
+                        inline-flex; gap-8; align-center; color brand-primary; font-medium;
+                        no-underline; transition color .3s; hover: color white
+-->
+<section aria-labelledby="blog-dark-heading">
+  <div class="main-container">
+
+    <!-- section-title-wrapper + section-title-container-with-button -->
+    <div
+      class="flex items-center justify-between gap-16 mb-60 min-1280:mb-80 max-767:mb-40 max-991:flex-wrap"
+      data-fade-scale
+    >
+      <h2 id="blog-dark-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white m-0">Related Articles</h2>
+
+      <!-- primary-button.bg-white -->
+      <a
+        href="/blog-grid"
+        class="inline-flex items-center justify-between bg-surface-white text-brand-secondary-two rounded-100 p-4 font-medium leading-none no-underline shadow-xs overflow-hidden relative hover:bg-brand-primary"
+      >
+        <!-- button-content-block: pl-20 pr-16 -->
+        <span class="flex items-center justify-center w-full pl-20 pr-16 text-body font-medium overflow-hidden">
+          View All Articles
+        </span>
+        <!-- button-icon-block.secondary: bg-brand-secondary-one, text-ink-white -->
+        <span
+          class="flex items-center justify-center w-42 h-42 bg-brand-secondary-one text-ink-white rounded-full flex-none"
+          set:html={arrowIcon}
+        />
+      </a>
+    </div>
+
+    <!-- blog-grid: 3-col → 2-col @991 → 1-col @767 -->
+    <div
+      class="grid grid-cols-3 gap-24 max-991:grid-cols-2 max-767:grid-cols-1"
+      data-stagger
+    >
+      {featured.map((post) => (
+        <article
+          class="relative z-10 flex flex-col border border-solid border-border-dark bg-dark-bg rounded-16 p-16 min-1280:p-24 overflow-hidden"
+          data-stagger-item
+        >
+          <!-- blog-thumbnail-link-dark -->
+          <a
+            href={`/blog/${post.slug}`}
+            class="rounded-8 overflow-hidden block"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <!-- blog-thumbnail-dark -->
+            <img
+              src={getImageSrc(post.image)}
+              alt={post.title}
+              loading="lazy"
+              class="w-full h-auto block rounded-8 transition-transform duration-500 hover:scale-105"
+            />
+          </a>
+
+          <!-- blog-card-dark-content-block: mt-16; px-16 @max-479 -->
+          <div class="mt-16 flex flex-col flex-1 max-479:px-16">
+
+            <!-- blog-date-light: dark-text; mb-16; text-body; font-medium -->
+            <div class="text-body font-medium text-dark-text mb-16">{post.date}</div>
+
+            <!-- blog-title-link + blog-card-title-light -->
+            <a href={`/blog/${post.slug}`} class="no-underline block">
+              <h3 class="text-card-num leading-snug min-1280:text-h3 font-medium text-ink-white m-0 transition-colors duration-300 hover:text-brand-primary">
+                {post.title}
+              </h3>
+            </a>
+
+            <!-- blog-card-line-dark: #9fa8874d; w-full; h-1px; mt-16 mb-24 -->
+            <div
+              class="w-full h-px mt-16 mb-24"
+              style="background-color: #9fa8874d;"
+              aria-hidden="true"
+            ></div>
+
+            <!-- blog-read-more-primary-link -->
+            <a
+              href={`/blog/${post.slug}`}
+              class="inline-flex items-center gap-8 text-brand-primary font-medium no-underline transition-colors duration-300 hover:text-ink-white text-body mt-auto"
+            >
+              <span>Read More</span>
+              <span class="flex items-center justify-center" set:html={readMoreArrow} />
+            </a>
+          </div>
+
+          <!-- card-shape: decorative blurred vertical gradient line -->
+          <div
+            class="absolute top-0 left-0 z-[-1] opacity-50 rounded-[830px] w-[55px] h-[830px] pointer-events-none"
+            style="background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+            aria-hidden="true"
+          ></div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

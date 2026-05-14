@@ -1,0 +1,143 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { integrationsPage } from '../../data/integrations';
+import { getImageSrc } from '../../utils/imageMap';
+
+export function getStaticPaths() {
+  return integrationsPage.items.map((item) => ({
+    params: { slug: item.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const item = integrationsPage.items.find((i) => i.slug === slug)!;
+---
+
+<PageLayout
+  title={`${item.title} Integration — Saafigo`}
+  description={item.description}
+>
+
+  <!-- breadcrumb-section: standard PageHero, left-aligned, no highlight span -->
+  <PageHero
+    breadcrumb="Integration Details"
+    heading="Connect & Empower Your Workflow"
+  />
+
+  <!-- integration-details-section margin-y-top: bg-surface-two rounded-16 mt-16 -->
+  <section class="bg-surface-two rounded-16 mt-16 section-gap" aria-label="Integration details">
+    <div class="main-container">
+
+      <!-- integration-info-block: bg-surface-one rounded-8, centered flex-col, p-[50px_60px] mb-32 -->
+      <div
+        class="bg-surface-one rounded-8 flex flex-col items-center gap-32
+               pt-50 pb-50 px-60 mb-50
+               min-1280:p-80
+               max-767:px-30
+               max-479:pt-24 max-479:pb-24 max-479:px-16 max-479:gap-24 max-479:mb-24"
+        data-fade
+      >
+        <!-- integration-details-icon-wrapper: flex center, gap-80 (max-479: gap-40) -->
+        <div class="flex items-center justify-center gap-80 max-479:gap-40">
+          <img
+            src={getImageSrc(item.icon)}
+            alt={`${item.title} icon`}
+            class="w-72 h-auto block max-479:w-60"
+            loading="eager"
+          />
+          <img
+            src={getImageSrc('integration-icon-separator.svg')}
+            alt=""
+            width="40"
+            height="40"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <img
+            src={getImageSrc('logo-icon.svg')}
+            alt="Saafigo"
+            class="w-72 h-auto block max-479:w-60"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- integration-details-title-block: both h2s in flex-wrap row, centered -->
+        <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-2">
+          <h2 class="text-[28px] md:text-[40px] lg:text-[56px] text-ink-heading font-medium mt-0 mb-0">{item.title}</h2>
+          <h2 class="text-[28px] md:text-[40px] lg:text-[56px] text-ink-heading font-medium mt-0 mb-0">Integration</h2>
+        </div>
+
+        <!-- integration-short-details: centered, max-w-700 (min-1280: 800px) -->
+        <p class="text-body text-ink-body text-center max-w-[700px] mt-0 mb-0 min-1280:max-w-[800px]">
+          {item.description}
+        </p>
+
+        <!-- Connect button -->
+        <a href="/contact-us" class="group hidden min-992:inline-flex items-center justify-between bg-brand-secondary-one text-ink-white rounded-100 p-4 font-medium leading-none no-underline shadow-sm overflow-hidden flex-shrink-0">
+          <span class="flex items-center justify-center pl-20 pr-16">Connect {item.title}</span>
+          <div class="w-42 h-42 bg-brand-primary text-brand-secondary-one rounded-full flex items-center justify-center transition-transform duration-300 group-hover:bg-surface-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none">
+              <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- integration-details rich text: max-w-[1064px] mx-auto -->
+      <!-- h2 = Key Features / closing title (40px global), h3 = feature titles (26px global) -->
+      <div class="integration-details" data-fade>
+        <h3>{item.content.tagline}</h3>
+        <p>{item.content.intro}</p>
+
+        <h2>Key Features:</h2>
+        <p>{item.content.keyFeaturesIntro}</p>
+
+        {item.content.features.map((feature) => (
+          <>
+            <h3>{feature.title}:</h3>
+            <p>{feature.description}</p>
+          </>
+        ))}
+
+        <h2>{item.content.closingTitle}</h2>
+        <p>{item.content.closingText}</p>
+      </div>
+
+    </div>
+  </section>
+
+  <CTASection />
+</PageLayout>
+
+<style>
+  /* Uses global h2 (40px) and h3 (26px) sizes; only margin overrides needed */
+  .integration-details {
+    max-width: 1064px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .integration-details h2 {
+    margin-top: 48px;
+    margin-bottom: 0;
+  }
+  .integration-details h3 {
+    margin-top: 32px;
+    margin-bottom: 0;
+  }
+  .integration-details p {
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+  @media screen and (max-width: 767px) {
+    .integration-details h2,
+    .integration-details h3 { margin-top: 32px; }
+  }
+  @media screen and (max-width: 479px) {
+    .integration-details h2,
+    .integration-details h3 { margin-top: 24px; }
+    .integration-details p { margin-top: 16px; }
+  }
+</style>

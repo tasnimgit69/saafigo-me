@@ -1,0 +1,87 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+---
+
+<!--
+  CTA dark variant (data-wf--cta--variant="dark"):
+    pt-100; cta-block has dark gradient bg + cta-bg.png
+    cta-title: gradient white text (-webkit-background-clip: text)
+    cta-button-wrapper: bg-brand-secondary-one (dark), not white
+    cta-shape: #672fff blur(60px) at top
+    cta-border-top-dark: gradient horizontal line at top of block
+-->
+<section class="pt-100 min-1280:pt-130 max-991:pt-80 max-767:pt-60" aria-label="Call to action">
+  <div class="main-container">
+    <div
+      class="relative overflow-hidden rounded-8 p-80 max-991:py-60 max-991:px-40 max-767:py-40 max-767:px-30 max-479:px-16"
+      style={`background-color: #0a0119; background-image: linear-gradient(#120b36 46%, #6a39ee 85%), url(${getImageSrc('cta-bg.webp')}); background-position: 0 0, 50% 100%; background-repeat: repeat, no-repeat; background-size: auto, cover;`}
+      data-fade-scale
+    >
+      <!-- Glowing shape at top -->
+      <div
+        class="absolute top-[-10px] left-0 right-0 mx-auto z-10 pointer-events-none rounded-full"
+        style="background-color: #672fff; filter: blur(60px); width: 40%; height: 35px;"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Gradient top border line -->
+      <div
+        class="absolute top-0 left-0 w-full h-[2px] z-20 pointer-events-none"
+        style="background-image: linear-gradient(90deg, transparent, #5e32d8 50%, transparent);"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Content: centered -->
+      <div class="relative z-20 flex flex-col items-center text-center">
+
+        <!-- Heading: gradient white text -->
+        <h2
+          class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium m-0 mb-16"
+          style="-webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, #ffffff 3%, rgba(255,255,255,0.7) 35%, #ffffff 70%, rgba(255,255,255,0.7));"
+        >
+          Enhance Customer Experience &amp; Maximize Revenue With Our Services
+        </h2>
+
+        <!-- Subtext -->
+        <p class="text-body m-0 mt-16 mb-40 max-767:mb-24 max-w-550" style="color: #daddd1;">
+          Discover how our powerful tools can revolutionize your sales process and drive your business growth.
+        </p>
+
+        <!-- Button wrapper: dark bg, dark version -->
+        <div
+          class="inline-flex items-center gap-8 bg-brand-secondary-one rounded-100 p-8 max-479:rounded-16 max-479:flex-wrap max-479:pt-16 max-479:pb-16"
+          style="box-shadow: inset 0 -4px 8px #67676773;"
+        >
+          <!-- Get Started: white text, hover bg-white text-dark -->
+          <a
+            href="/contact-us"
+            class="text-ink-white font-medium text-body rounded-100 px-24 py-12 no-underline transition-colors duration-300 hover:bg-surface-white hover:text-brand-secondary-one leading-none"
+          >
+            Get Started
+          </a>
+
+          <!-- Try Demo: secondary pill button -->
+          <a
+            href="/user-authentication/sign-in"
+            class="inline-flex items-center bg-brand-primary text-brand-secondary-one rounded-100 p-4 font-medium leading-none no-underline shadow-xs overflow-hidden"
+          >
+            <span
+              class="flex items-center justify-center w-42 h-42 bg-brand-secondary-one text-ink-white rounded-full flex-shrink-0"
+              set:html={arrowIcon}
+            />
+            <span class="flex items-center justify-center pl-16 pr-20 text-body font-medium">
+              Try Demo
+            </span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>

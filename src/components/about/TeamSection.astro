@@ -1,0 +1,54 @@
+---
+import { about } from '../../data/about';
+import { getImageSrc } from '../../utils/imageMap';
+---
+
+<section class="rounded-16 bg-surface-two my-16" aria-labelledby="team-heading">
+  <div class="section-gap">
+    <div class="main-container">
+
+      <!-- section-title-wrapper: mb-60 → ≥1280: mb-80 → ≤767: mb-40 -->
+      <div class="mb-60 min-1280:mb-80 max-767:mb-40">
+        <!-- section-title-container: flex row, justify-between, items-center, gap-16 → ≤991: flex-col text-center -->
+        <div class="flex items-center justify-between gap-16 max-991:flex-col max-991:text-center">
+          <h2
+            id="team-heading"
+            class="mt-0 mb-0 text-ink-heading font-medium"
+            data-fade-scale
+          >
+            {about.team.heading}
+          </h2>
+          <p
+            class="text-body text-ink-body mt-0 mb-0 max-w-600 min-992:max-w-500 min-1280:max-w-540 max-991:max-w-540 max-767:max-w-450"
+            data-fade-scale
+          >
+            {about.team.subheading}
+          </p>
+        </div>
+      </div>
+
+      <!-- team-list-wrapper: grid 4 cols, gap-16 → ≥1280: gap-24 → ≤991: 2 cols gap-24 → ≤479: 1 col -->
+      <div
+        class="grid grid-cols-4 gap-16 min-1280:gap-24 max-991:grid-cols-2 max-991:gap-24 max-479:grid-cols-1"
+        data-stagger
+      >
+        {about.team.members.map((member) => (
+          <div class="border border-border border-solid bg-surface-white rounded-8 p-8" data-stagger-item>
+            <img
+              src={getImageSrc(member.image)}
+              alt={member.name}
+              loading="lazy"
+              class="rounded-4 block w-full"
+            />
+            <!-- team-member-info: pt-16 px-8 pb-8 -->
+            <div class="pt-16 px-8 pb-8">
+              <h3 class="text-card-num min-1280:text-h3 mt-0 mb-4 font-medium">{member.name}</h3>
+              <div class="text-nav text-ink-body">{member.title}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+{
+  "name": "saafigo",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "SaaS landing page Astro theme built with Tailwind CSS. Features homepage variants, blog, case studies, integrations, pricing, and more.",
+  "author": {
+    "name": "Aslam Hasib",
+    "email": "hello@hasthemes.com",
+    "url": "https://hasthemes.com"
+  },
+  "keywords": [
+    "astro-component",
+    "withastro",
+    "astro-theme",
+    "saas",
+    "landing-page",
+    "tailwindcss",
+    "business",
+    "marketing",
+    "blog",
+    "pricing"
+  ],
+  "license": "MIT",
+  "homepage": "https://example.com",
+  "repository": {
+    "type": "git",
+    "url": "#"
+  },
+  "bugs": {
+    "url": "#",
+    "email": "support@hasthemes.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.2",
+    "astro": "^6.1.1",
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  }
+}

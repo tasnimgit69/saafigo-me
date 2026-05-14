@@ -1,0 +1,361 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none" aria-hidden="true">
+  <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const overviewSalesIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M11 2.66675V29.3334H10.4133C5.55996 29.3334 2.66663 26.4401 2.66663 21.5868V10.4134C2.66663 5.56008 5.55996 2.66675 10.4133 2.66675H11Z" fill="currentColor"/>
+  <path d="M29.3333 10.4134V15.0001H13V2.66675H21.5867C26.44 2.66675 29.3333 5.56008 29.3333 10.4134Z" fill="currentColor"/>
+  <path d="M29.3333 17V21.5867C29.3333 26.44 26.44 29.3333 21.5867 29.3333H13V17H29.3333Z" fill="currentColor"/>
+</svg>`;
+
+const employeeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M12 2.6665C8.50663 2.6665 5.66663 5.5065 5.66663 8.99984C5.66663 12.4265 8.34663 15.1998 11.84 15.3198C11.9466 15.3065 12.0533 15.3065 12.1333 15.3198C12.16 15.3198 12.1733 15.3198 12.2 15.3198C12.2133 15.3198 12.2133 15.3198 12.2266 15.3198C15.64 15.1998 18.32 12.4265 18.3333 8.99984C18.3333 5.5065 15.4933 2.6665 12 2.6665Z" fill="currentColor"/>
+  <path d="M18.7733 18.8668C15.0533 16.3868 8.98661 16.3868 5.23995 18.8668C3.54661 20.0002 2.61328 21.5335 2.61328 23.1735C2.61328 24.8135 3.54661 26.3335 5.22661 27.4535C7.09328 28.7068 9.54661 29.3335 11.9999 29.3335C14.4533 29.3335 16.9066 28.7068 18.7733 27.4535C20.4533 26.3202 21.3866 24.8002 21.3866 23.1468C21.3733 21.5068 20.4533 19.9868 18.7733 18.8668Z" fill="currentColor"/>
+  <path d="M26.6534 9.78664C26.8667 12.3733 25.0267 14.64 22.48 14.9466C22.4667 14.9466 22.4667 14.9466 22.4534 14.9466H22.4134C22.3334 14.9466 22.2534 14.9466 22.1867 14.9733C20.8934 15.04 19.7067 14.6266 18.8134 13.8666C20.1867 12.64 20.9734 10.8 20.8134 8.79997C20.72 7.71997 20.3467 6.7333 19.7867 5.8933C20.2934 5.63997 20.88 5.47997 21.48 5.42664C24.0934 5.19997 26.4267 7.14664 26.6534 9.78664Z" fill="currentColor"/>
+  <path d="M29.32 22.1199C29.2133 23.4132 28.3867 24.5332 27 25.2932C25.6667 26.0265 23.9867 26.3732 22.32 26.3332C23.28 25.4665 23.84 24.3865 23.9467 23.2399C24.08 21.5865 23.2933 19.9999 21.72 18.7332C20.8267 18.0265 19.7867 17.4665 18.6533 17.0532C21.6 16.1999 25.3067 16.7732 27.5867 18.6132C28.8133 19.5999 29.44 20.8399 29.32 22.1199Z" fill="currentColor"/>
+</svg>`;
+
+const productIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M29.3334 10.0665C29.3334 10.9465 28.6134 11.6665 27.7334 11.6665H4.26669C3.38669 11.6665 2.66669 10.9465 2.66669 10.0665V10.0532C2.66669 6.99987 5.13335 4.5332 8.18669 4.5332H23.8C26.8534 4.5332 29.3334 7.0132 29.3334 10.0665Z" fill="currentColor"/>
+  <path d="M2.66669 15.2665V21.9465C2.66669 24.9998 5.13335 27.4665 8.18669 27.4665H23.8C26.8534 27.4665 29.3334 24.9865 29.3334 21.9332V15.2665C29.3334 14.3865 28.6134 13.6665 27.7334 13.6665H4.26669C3.38669 13.6665 2.66669 14.3865 2.66669 15.2665ZM10.6667 22.9998H8.00002C7.45335 22.9998 7.00002 22.5465 7.00002 21.9998C7.00002 21.4532 7.45335 20.9998 8.00002 20.9998H10.6667C11.2134 20.9998 11.6667 21.4532 11.6667 21.9998C11.6667 22.5465 11.2134 22.9998 10.6667 22.9998ZM19.3334 22.9998H14C13.4534 22.9998 13 22.5465 13 21.9998C13 21.4532 13.4534 20.9998 14 20.9998H19.3334C19.88 20.9998 20.3334 21.4532 20.3334 21.9998C20.3334 22.5465 19.88 22.9998 19.3334 22.9998Z" fill="currentColor"/>
+</svg>`;
+
+const financialIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M25.2533 7.22659L18.36 3.23992C17.04 2.47992 14.9733 2.47992 13.6533 3.23992L6.69335 7.25325C3.93335 9.11992 3.77335 9.39992 3.77335 12.3733V19.6133C3.77335 22.5866 3.93335 22.8799 6.74668 24.7733L13.64 28.7599C14.3067 29.1466 15.16 29.3333 16 29.3333C16.84 29.3333 17.6933 29.1466 18.3467 28.7599L25.3067 24.7466C28.0667 22.8799 28.2267 22.5999 28.2267 19.6266V12.3733C28.2267 9.39992 28.0667 9.11992 25.2533 7.22659ZM16 20.3333C13.6133 20.3333 11.6667 18.3866 11.6667 15.9999C11.6667 13.6133 13.6133 11.6666 16 11.6666C18.3867 11.6666 20.3333 13.6133 20.3333 15.9999C20.3333 18.3866 18.3867 20.3333 16 20.3333Z" fill="currentColor"/>
+</svg>`;
+
+const smallFeatures = [
+  {
+    icon: employeeIcon,
+    title: 'Our Employee',
+    description: "Retrieve and import all kinds of data from websites, no matter whether it's text, images or documents.",
+    image: 'feature-dark-image-2.webp',
+  },
+  {
+    icon: productIcon,
+    title: 'Product Management',
+    description: "Find out what's being extracted, what's working and what's changing from our interactive analytics tool.",
+    image: 'feature-dark-image-3.webp',
+  },
+  {
+    icon: financialIcon,
+    title: 'Financial Management',
+    description: 'Saafigo identifies changes to web content, detects issues, & automatically repairs data failures on the fly.',
+    image: 'feature-dark-image-4.webp',
+  },
+];
+---
+
+<!--
+  features-section-dark 
+
+  section-gap-bottom-large:
+    base: pb-100; @1200: pb-120; @1440: pb-140; @991: pb-80; @767: pb-60
+
+  features-bg-wrapper:
+    flex col center; mt: -15% (base), -80px (@479); mb: -42%
+
+  features-main-wrapper: z-2, relative
+
+  features-grid-block: grid 3-col, gap-24, align-start
+    @991: 2-col; @767: 1-col
+
+  features-large-card-block: z-1, bg-dark-bg, rounded-16, relative, overflow-hidden
+  features-large-card-block-inner: z-1, border border-border-dark, rounded-16, flex justify-between align-end, overflow-hidden
+    @991: flex-col
+  features-large-card-content-block: z-2, flex-none, max-w-55%, p-40
+    @1200: p-60; @1440: p-80 max-w-50%; @991: max-w-none; @767: p-24-20-20
+  feature-large-card-image-block: w-full; @767: pl-20
+  feature-dark-card-image: rounded-tl-16 rounded-br-16; @767: z-2
+  features-icon-block-dark: w-64 h-64, bg rgba(255,255,255,0.1), radial-gradient, rounded-16, flex center, color white
+  features-card-title-light: color white, mt-16 mb-16, font-size 24px; @1200: 26px
+  features-large-card-text: color dark-text, mb-40
+  card-shape-feature-large: absolute top-0 left-50%, z-1, opacity-50, rotate(-40deg), transform-origin 100% 0
+    @991: inset auto 0 -25% auto, transform-origin 100% 100%; @767: z-3
+  feature-overlay: absolute bottom-0 left-0, w-full, h-20%; @1200: h-30%; @991: h-15%; @767: h-25%; @479: h-15%
+
+  feature-card-wrapper-dark: z-1, rounded-16, p-1px, relative, overflow-hidden
+  card-stroke: absolute, z-[-1], inset 0, margin auto, w-35% h-400%, gradient purple
+  feature-card-block-dark: z-1, bg-dark-bg, rounded-16, relative, overflow-hidden
+  feature-card-dark-inner: border border-border-dark, rounded-16
+  feature-card-content-block-dark: pt-24 px-16; @1200: pt-32 px-24; @1440: pt-40 px-32; @767: px-20
+  features-card-text: color dark-text, mb-20, font-size 18px
+  feature-card-image-block: pl-16; @1200: pl-24; @1440: pl-32; @767: pl-20
+-->
+<section aria-labelledby="features-dark-heading" class="pb-100 min-1280:pb-120 min-1440:pb-140 max-991:pb-80 max-767:pb-60">
+  <div class="main-container">
+
+    <!-- features-bg-wrapper: mt -15% base (@479: -80px via JS), mb -42% -->
+    <div
+      id="features-bg-wrapper"
+      class="flex flex-col items-center pointer-events-none"
+      style="margin-top: -15%; margin-bottom: -42%;"
+      aria-hidden="true"
+    >
+      <img
+        src={getImageSrc('feature-dark-bg.webp')}
+        alt=""
+        loading="lazy"
+        class="block w-full"
+      />
+    </div>
+
+    <!-- features-main-wrapper: z-2, relative -->
+    <div class="relative z-10">
+
+      <!-- section-title-wrapper: mb-60 @1280:mb-80 @767:mb-40 -->
+      <!-- section-title-block: flex col, align-center, text-center, gap-16 -->
+      <div class="mb-60 min-1280:mb-80 max-767:mb-40" data-fade-scale>
+        <div class="flex flex-col items-center text-center gap-16">
+          <h2 id="features-dark-heading" class="
+ text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white m-0">All Features</h2>
+          <p class="text-body text-dark-text m-0 max-w-480 min-1440:max-w-550">
+            Unlock your team's full potential, optimize sales processes, and drive substantial revenue growth with our platform.
+          </p>
+        </div>
+      </div>
+
+      <!-- features-grid-block: 3-col @desktop, 2-col @991, 1-col @767, gap-24, align-start -->
+      <div
+        class="grid grid-cols-3 gap-24 items-start max-991:grid-cols-2 max-767:grid-cols-1"
+        data-stagger
+      >
+
+        <!--
+          features-large-card-block:
+            z-1, bg-dark-bg, rounded-16, relative, overflow-hidden
+        -->
+        <div class="col-span-3 max-991:col-span-2 max-767:col-span-1 relative z-[1] bg-dark-bg rounded-16 overflow-hidden" data-stagger-item>
+
+          <!--
+            features-large-card-block-inner:
+              z-1, border, rounded-16, flex justify-between align-end, overflow-hidden
+              @991: flex-col
+          -->
+          <div class="z-[1] border border-solid border-border-dark rounded-16 flex justify-between items-end overflow-hidden max-991:flex-col">
+
+            <!--
+              features-large-card-content-block:
+                z-2, flex-none, max-w-55% (JS-controlled), p-40
+                @1200: p-60; @1440: p-80 max-w-50%; @991: max-w-none; @767: pt-24 px-20 pb-20
+            -->
+            <div
+              class="relative z-10 flex-none p-40 min-1280:p-60 min-1440:p-80 max-767:pt-24 max-767:px-20 max-767:pb-20"
+              style="max-width: 55%;"
+              id="features-large-content"
+            >
+              <!-- features-icon-block-dark -->
+              <div
+                class="flex items-center justify-center w-64 h-64 rounded-16 text-ink-white"
+                style="background-color: rgba(255,255,255,0.1); background-image: radial-gradient(circle, rgba(255,255,255,0.2), transparent);"
+              >
+                <span class="flex items-center justify-center" set:html={overviewSalesIcon} />
+              </div>
+
+              <!-- features-card-title-light: 24px base, 26px @1200 -->
+              <h3 class="text-card-num min-1280:text-h3 font-medium text-ink-white mt-16 mb-16">Overview Sales</h3>
+
+              <!-- features-large-card-text: color dark-text, mb-40 (no @767 override in CSS) -->
+              <p class="text-body text-dark-text mb-40">
+                Overview Sales is a SaaS feature offering a dashboard to monitor, analyze, and visualize sales performance and metrics in real time. It delivers insights into trends, forecasts, and team performance, empowering businesses to optimize strategies and drive growth through data-driven decision-making.
+              </p>
+
+              <!-- primary-button -->
+              <a
+                href="/contact-us"
+                class="inline-flex items-center justify-between bg-brand-secondary-one text-ink-white rounded-100 p-4 font-medium leading-none no-underline shadow-sm overflow-hidden"
+              >
+                <span class="flex items-center pl-20 pr-16 text-body">Explore Now</span>
+                <span
+                  class="flex items-center justify-center w-40 h-40 rounded-full bg-brand-primary text-brand-secondary-one flex-shrink-0"
+                  set:html={arrowIcon}
+                />
+              </a>
+            </div>
+
+            <!--
+              feature-large-card-image-block: w-full; @767: pl-20
+              feature-dark-card-image: rounded-tl-16 rounded-br-16; @767: z-2
+            -->
+            <div class="w-full max-767:pl-20">
+              <img
+                src={getImageSrc('feature-dark-image-1.webp')}
+                alt="Feature overview sales"
+                loading="lazy"
+                class="w-full block rounded-tl-16 rounded-br-16 max-767:relative max-767:z-[2]"
+              />
+            </div>
+          </div>
+
+          <!-- feature-shape-block -->
+          <!--
+            card-shape-feature-large:
+              absolute top-0 left-50%; z-1; opacity-50; rotate(-40deg); transform-origin 100% 0
+              @991: inset auto 0 -25% auto; transform-origin 100% 100%
+              @767: z-3
+              JS-controlled at ≤991
+          -->
+          <div
+            id="card-shape-large"
+            class="absolute top-0 z-[1] opacity-50 pointer-events-none"
+            style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); left: 50%; transform-origin: 100% 0; transform: rotate(-40deg);"
+            aria-hidden="true"
+          ></div>
+
+          <!--
+            feature-overlay:
+              absolute bottom-0 left-0; w-full; h-20% base
+              @1200: h-30%; @991: h-15%; @767: h-25%; @479: h-15%
+          -->
+          <div
+            class="absolute bottom-0 left-0 w-full h-[20%] min-1280:h-[30%] max-991:h-[15%] max-767:h-[25%] max-479:h-[15%] pointer-events-none"
+            style="background-image: linear-gradient(rgba(255,255,255,0), rgba(0,0,0,0.75));"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <!-- Small feature cards (cols 2 + 3) -->
+        {smallFeatures.map((feat) => (
+          <!--
+            feature-card-wrapper-dark:
+              z-1, rounded-16, p-1px, relative, overflow-hidden
+          -->
+          <div class="relative z-[1] rounded-16 p-px overflow-hidden" data-stagger-item>
+
+            <!--
+              card-stroke: absolute, z-[-1], inset 0 centered via margin auto
+                w-35%, h-400%, gradient transparent→purple→transparent
+            -->
+            <div
+              class="absolute z-[-1] pointer-events-none"
+              style="background-image: linear-gradient(90deg, transparent, #6a39ee 50%, transparent); width: 35%; height: 400%; top: 0; right: 0; bottom: 0; left: 0; margin: auto;"
+              aria-hidden="true"
+            ></div>
+
+            <!-- feature-card-block-dark: z-1, bg-dark-bg, rounded-16, relative, overflow-hidden -->
+            <div class="relative z-[1] bg-dark-bg rounded-16 overflow-hidden h-full">
+
+              <!-- feature-card-dark-inner: border, rounded-16 -->
+              <div class="border border-solid border-border-dark rounded-16 h-full">
+
+                <!--
+                  feature-card-content-block-dark:
+                    pt-24 px-16 base
+                    @1200: pt-32 px-24; @1440: pt-40 px-32; @767: px-20
+                -->
+                <div class="pt-24 px-16 min-1280:pt-32 min-1280:px-24 min-1440:pt-40 min-1440:px-32 max-767:px-20">
+
+                  <!-- features-icon-block-dark -->
+                  <div
+                    class="flex items-center justify-center w-64 h-64 rounded-16 text-ink-white"
+                    style="background-color: rgba(255,255,255,0.1); background-image: radial-gradient(circle, rgba(255,255,255,0.2), transparent);"
+                  >
+                    <span class="flex items-center justify-center" set:html={feat.icon} />
+                  </div>
+
+                  <!-- features-card-title-light: 24px base, 26px @1200 -->
+                  <h3 class="text-card-num min-1280:text-h3 font-medium text-ink-white mt-16 mb-16">{feat.title}</h3>
+
+                  <!-- features-card-text: color dark-text, mb-20, 18px -->
+                  <p class="text-[18px] text-dark-text mb-20">{feat.description}</p>
+                </div>
+
+                <!--
+                  feature-card-image-block:
+                    pl-16 base; @1200: pl-24; @1440: pl-32; @767: pl-20
+                  feature-dark-card-image: rounded-tl-16; @767: z-2
+                -->
+                <div class="pl-16 min-1280:pl-24 min-1440:pl-32 max-767:pl-20">
+                  <img
+                    src={getImageSrc(feat.image)}
+                    alt={feat.title}
+                    loading="lazy"
+                    class="w-full block rounded-tl-16 max-767:relative max-767:z-[2]"
+                  />
+                </div>
+              </div>
+
+              <!-- feature-shape-block: card-shape (standard) -->
+              <div
+                class="absolute top-0 left-0 z-[-1] opacity-50 pointer-events-none"
+                style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+                aria-hidden="true"
+              ></div>
+
+              <!-- feature-overlay -->
+              <div
+                class="absolute bottom-0 left-0 w-full h-[20%] min-1280:h-[30%] max-991:h-[15%] max-767:h-[25%] max-479:h-[15%] pointer-events-none"
+                style="background-image: linear-gradient(rgba(255,255,255,0), rgba(0,0,0,0.75));"
+                aria-hidden="true"
+              ></div>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const largeContent = document.getElementById('features-large-content') as HTMLElement | null;
+  const bgWrapper    = document.getElementById('features-bg-wrapper')    as HTMLElement | null;
+  const cardShapeLg  = document.getElementById('card-shape-large')       as HTMLElement | null;
+
+  function applyFeatureBreakpoints(): void {
+    const w = window.innerWidth;
+
+    // features-large-card-content-block max-width:
+    //   @1440+: 50%; 992–1439: 55%; ≤991: none
+    if (largeContent) {
+      if (w <= 991) {
+        largeContent.style.maxWidth = '';
+      } else if (w >= 1440) {
+        largeContent.style.maxWidth = '50%';
+      } else {
+        largeContent.style.maxWidth = '55%';
+      }
+    }
+
+    // features-bg-wrapper margin-top: @479 = -80px; else -15%
+    if (bgWrapper) {
+      bgWrapper.style.marginTop = w <= 479 ? '-80px' : '-15%';
+    }
+
+    // card-shape-feature-large positioning:
+    //   base: top-0 left-50%, transform-origin 100% 0, z-1
+    //   @991: right-0 bottom-[-25%] top-auto left-auto, transform-origin 100% 100%, z-1
+    //   @767: same position + z-3
+    if (cardShapeLg) {
+      if (w <= 767) {
+        cardShapeLg.style.top = 'auto';
+        cardShapeLg.style.left = 'auto';
+        cardShapeLg.style.right = '0';
+        cardShapeLg.style.bottom = '-25%';
+        cardShapeLg.style.transformOrigin = '100% 100%';
+        cardShapeLg.style.zIndex = '3';
+      } else if (w <= 991) {
+        cardShapeLg.style.top = 'auto';
+        cardShapeLg.style.left = 'auto';
+        cardShapeLg.style.right = '0';
+        cardShapeLg.style.bottom = '-25%';
+        cardShapeLg.style.transformOrigin = '100% 100%';
+        cardShapeLg.style.zIndex = '1';
+      } else {
+        cardShapeLg.style.top = '0';
+        cardShapeLg.style.left = '50%';
+        cardShapeLg.style.right = 'auto';
+        cardShapeLg.style.bottom = 'auto';
+        cardShapeLg.style.transformOrigin = '100% 0';
+        cardShapeLg.style.zIndex = '1';
+      }
+    }
+  }
+
+  applyFeatureBreakpoints();
+  window.addEventListener('resize', applyFeatureBreakpoints);
+</script>

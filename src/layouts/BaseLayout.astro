@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { getImageSrc } from '../utils/imageMap';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage = site.ogImage,
+  canonicalURL,
+} = Astro.props;
+
+const canonical = canonicalURL ?? Astro.url.href;
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+const resolvedOgImage = new URL(getImageSrc(ogImage), siteOrigin).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Saafigo" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Favicon + Webclip -->
+    <link rel="icon" type="image/png" href={site.favicon} />
+    <link rel="apple-touch-icon" href="/images/webclip.png" />
+
+    <!-- Font preload -->
+    <link rel="preload" href="/fonts/Roboto-Regular.ttf" as="font" type="font/truetype" crossorigin />
+    <link rel="preload" href="/fonts/Roboto-Medium.ttf" as="font" type="font/truetype" crossorigin />
+  </head>
+  <body>
+    <!-- Skip to content -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-1000 focus:px-16 focus:py-8 focus:bg-brand-primary focus:text-brand-secondary-one focus:rounded-8 focus:font-medium focus:no-underline"
+    >
+      Skip to content
+    </a>
+
+    <slot />
+
+    <!-- GSAP animations -->
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Fade up
+        gsap.utils.toArray<HTMLElement>('[data-fade]').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: el, start: 'top 88%' },
+            }
+          );
+        });
+
+        // Fade + scale
+        gsap.utils.toArray<HTMLElement>('[data-fade-scale]').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, scale: 0.92 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.7,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: el, start: 'top 88%' },
+            }
+          );
+        });
+
+        // Stagger groups
+        gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((parent) => {
+          const children = parent.querySelectorAll<HTMLElement>('[data-stagger-item]');
+          if (children.length === 0) return;
+          gsap.fromTo(
+            children,
+            { opacity: 0, y: 32 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'power2.out',
+              stagger: 0.12,
+              scrollTrigger: { trigger: parent, start: 'top 85%' },
+            }
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

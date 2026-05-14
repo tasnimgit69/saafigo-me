@@ -1,0 +1,70 @@
+---
+import { about } from '../../data/about';
+import { getImageSrc } from '../../utils/imageMap';
+---
+
+
+<section class="rounded-16 bg-surface-two" aria-labelledby="awards-heading">
+    <div class="section-gap">
+      <div class="main-container">
+
+        <!-- awards-wrapper: grid 1fr 1.25fr, gap-40, items-end → 1col at ≤991px -->
+        <div class="grid grid-cols-hero gap-40 items-end max-991:grid-cols-1">
+
+          <!-- awards-content-block (left column) -->
+          <div>
+            <h2
+              id="awards-heading"
+              class="mt-0 mb-40 text-ink-heading font-medium"
+              data-fade-scale
+            >
+              {about.awards.heading}
+            </h2>
+
+            <!-- awards-list-wrapper: gap responsive across breakpoints -->
+            <div
+              class="flex flex-col gap-16 max-991:gap-24 min-1280:gap-24 min-1440:gap-32"
+              data-fade-scale
+            >
+              {about.awards.items.map((award, i) => {
+                const isLast = i === about.awards.items.length - 1;
+                return (
+                  <div class={`flex justify-between items-end max-479:flex-wrap max-479:gap-20${!isLast ? ' border-b border-border border-solid border-t-0 border-l-0 border-r-0 pb-16 max-991:pb-24 min-1280:pb-24 min-1440:pb-32' : ' pb-0'}`}>
+
+                    <!-- award-info-block -->
+                    <div>
+                      <h3 class="mt-0 mb-10 leading-none min-1280:mb-16">
+                        {award.year}
+                      </h3>
+                      <p class="mb-0 text-ink-body">
+                        {award.name}
+                      </p>
+                    </div>
+
+                    <!-- award-organizer: plain text, brand-secondary-two, 500 weight -->
+                    <div class="text-brand-secondary-two font-medium flex-shrink-0">
+                      {award.organizer}
+                    </div>
+
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- our-award-image-block (right column) -->
+          <div>
+            <img
+              src={getImageSrc(about.awards.image)}
+              alt="Our award ceremony"
+              loading="lazy"
+              class="rounded-4 block w-full"
+              data-fade-scale
+            />
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>

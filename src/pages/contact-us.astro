@@ -1,0 +1,22 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactSection from '../components/contact/ContactSection.astro';
+import CTASection from '../components/CTASection.astro';
+import { contact } from '../data/contact';
+---
+
+<PageLayout
+  title="Contact Us — Saafigo"
+  description="Get in touch with Saafigo. Tell us about your project and we'll get back to you shortly."
+>
+  <PageHero
+    breadcrumb="Contact"
+    heading={contact.hero.heading}
+    headingHighlight={contact.hero.headingHighlight}
+    highlightShape="title-span-shape-contact.svg"
+    highlightSmallPadding="max-767"
+  />
+  <ContactSection />
+  <CTASection />
+</PageLayout>

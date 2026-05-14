@@ -1,0 +1,325 @@
+/* ─── Fonts ──────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Tailwind Directives ────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset & Globals ───────────────────────────────────────────────── */
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-body text-ink-body bg-surface-white;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1 {
+    @apply text-h1 text-ink-heading font-sans mt-0 mb-20;
+  }
+
+  h2 {
+    @apply text-h2 text-ink-heading font-sans mt-0 mb-20;
+  }
+
+  h3 {
+    @apply text-h3 text-ink-heading font-sans mt-0 mb-16;
+  }
+
+  h4 {
+    @apply text-h4 text-ink-heading font-sans mt-0 mb-14;
+  }
+
+  p {
+    @apply text-body text-ink-body mb-16;
+  }
+
+  a {
+    @apply text-body text-ink-body no-underline;
+    transition: color 0.3s ease;
+  }
+
+  h1 a, h2 a, h3 a, h4 a {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  ul {
+    @apply list-none p-0 m-0;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+/* ─── Component Utilities ───────────────────────────────────────────────── */
+@layer components {
+
+  /* Container */
+  .main-container {
+    @apply max-w-container mx-auto px-30;
+  }
+
+  /* Section gap */
+  .section-gap {
+    @apply py-100;
+  }
+  .section-gap-large {
+    @apply py-130;
+  }
+  .section-gap-small {
+    @apply py-80;
+  }
+  .section-gap-xs {
+    @apply py-60;
+  }
+
+  /* Primary button — dark with white text */
+  .btn-primary {
+    @apply inline-flex items-center gap-8 px-30 py-12
+           bg-brand-secondary-one text-ink-white rounded-100
+           text-body font-sans font-medium
+           transition-all duration-300 ease-in-out
+           shadow-xs;
+  }
+  .btn-primary:hover {
+    @apply shadow-sm;
+  }
+
+  /* Secondary button — lime green */
+  .btn-secondary {
+    @apply inline-flex items-center gap-8 px-30 py-12
+           bg-brand-primary text-brand-secondary-one rounded-100
+           text-body font-sans font-medium
+           transition-all duration-300 ease-in-out
+           shadow-xs;
+  }
+
+  /* Ghost/link button */
+  .btn-link {
+    @apply inline-flex items-center gap-8 px-20 py-10
+           text-brand-secondary-one rounded-8
+           text-body font-sans
+           transition-all duration-300 ease-in-out;
+  }
+  .btn-link:hover {
+    @apply bg-surface-one;
+  }
+
+  /* Badge / tag pill */
+  .badge {
+    @apply inline-block px-16 py-5 rounded-100
+           bg-surface-one text-ink-heading
+           text-sm font-medium;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-surface-white rounded-8 border border-border
+           transition-shadow duration-300;
+  }
+  .card:hover {
+    @apply shadow-card;
+  }
+
+  /* Dark card (for dark-bg sections) */
+  .card-dark {
+    @apply bg-brand-secondary-one rounded-8
+           border border-border-dark
+           text-dark-text;
+  }
+
+  /* Section heading group */
+  .section-label {
+    @apply text-label text-brand-primary font-medium uppercase tracking-widest mb-16;
+  }
+
+  /* Input fields */
+  .input-field {
+    @apply w-full px-20 py-12 rounded-8
+           bg-surface-white border border-border text-ink-body text-body
+           outline-none transition-colors duration-300;
+  }
+  .input-field:focus {
+    @apply border-brand-secondary-one;
+  }
+
+  .input-field-alt {
+    @apply w-full px-20 py-12 rounded-8
+           bg-surface-one border border-border text-ink-body text-body
+           outline-none transition-colors duration-300;
+  }
+  .input-field-alt:focus {
+    @apply border-brand-secondary-one;
+  }
+
+  /* Contact form radio buttons */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid #daddd1;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #626262;
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+  }
+  .radio-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .radio-label:has(input:checked) {
+    background-color: #a9e702;
+    border-color: #a9e702;
+    color: #0a0119;
+  }
+  .radio-label:hover {
+    background-color: #ebeee9;
+  }
+  .input-field-text-area {
+    @apply w-full px-20 py-12 rounded-8
+           bg-surface-white border border-border text-ink-body text-body
+           outline-none transition-colors duration-300;
+    min-height: 140px;
+    resize: vertical;
+  }
+  .input-field-text-area:focus {
+    @apply border-brand-secondary-one;
+  }
+
+}
+
+/* ─── Nav button reset (unlayered = beats all @layer styles) ────────────── */
+.nav-trigger {
+  font-weight: 500;
+}
+
+/* ─── Marquee / Ticker ───────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+/* ─── GSAP Animation Defaults ────────────────────────────────────────────── */
+[data-fade] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-fade-scale] {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* ─── Responsive Heading Overrides ───────────────────────────────────────── */
+@media screen and (max-width: 991px) {
+  h1 { font-size: 40px; line-height: 1.25; }
+  h2 { font-size: 32px; line-height: 1.25; }
+  .section-gap { padding-top: 80px; padding-bottom: 80px; }
+}
+
+@media screen and (max-width: 767px) {
+  h1 { font-size: 34px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 22px; }
+  .main-container { @apply px-20; }
+  .section-gap { padding-top: 60px; padding-bottom: 60px; }
+}
+
+@media screen and (max-width: 479px) {
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+}
+
+/* ─── Large Desktop (≥1280px) ────────────────────────────────────────────── */
+@media screen and (min-width: 1280px) {
+  h1 { font-size: 62px; line-height: 1.2; }
+  h2 { font-size: 48px; line-height: 1.2; }
+  h3 { font-size: 32px; line-height: 1.3; }
+  blockquote {
+    padding-left: 80px;
+    padding-right: 80px;
+    font-size: 24px;
+  }
+  .main-container { max-width: 1200px; }
+  .section-gap { padding-top: 130px; padding-bottom: 130px; }
+  .input-field,
+  .input-field-alt,
+  .input-field-text-area {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ─── Wide Desktop (≥1440px) ─────────────────────────────────────────────── */
+@media screen and (min-width: 1440px) {
+  body { font-size: 20px; line-height: 1.5; }
+  h1 { font-size: 72px; }
+  h2 { font-size: 56px; }
+  p { font-size: 20px; }
+  blockquote { font-size: 26px; }
+  .main-container {
+    max-width: 1320px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .section-gap-large { padding-top: 140px; padding-bottom: 140px; }
+}

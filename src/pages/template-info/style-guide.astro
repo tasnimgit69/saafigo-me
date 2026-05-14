@@ -1,0 +1,191 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getImageSrc } from '../../utils/imageMap';
+
+const icons = [
+  'quote-icon.svg',
+  'pricing-icon-3.svg',
+  'pricing-icon-2.svg',
+  'pricing-icon-1.svg',
+  'pricing-list-icon.svg',
+  'pricing-list-icon-highlight.svg',
+  'features-icon-4.svg',
+  'features-icon-2.svg',
+  'features-icon-1.svg',
+  'blog-list-icon.svg',
+  'feature-intro-icon-2.svg',
+  'feature-intro-icon-3.svg',
+  'feature-intro-icon-4.svg',
+  'feature-intro-icon-1.svg',
+  'advanced-feature-icon-2.svg',
+  'advanced-feature-icon-1.svg',
+  'integration-icon-separator.svg'
+];
+---
+
+<PageLayout
+  title="Style Guide — Saafigo"
+  description="Design system reference for the Saafigo template — colors, typography, buttons, and components."
+>
+  <PageHero
+    breadcrumb="Style Guide"
+    heading="A Guide for Color, Typography, and Other Design Elements."
+  />
+
+  <section class="bg-surface-two rounded-16 my-16 relative" aria-label="Style Guide Content">
+    <div class="py-100 max-991:py-80 max-767:py-60 min-1280:py-120">
+      <div class="main-container px-20 max-767:px-15">
+        <div class="grid grid-cols-[300px_1fr] max-1280:grid-cols-[250px_1fr] max-991:grid-cols-1 gap-40 max-1280:gap-30">
+          <!-- Sidebar -->
+          <aside class="z-20 relative h-full max-991:sticky max-991:top-0 max-991:bg-surface-two max-991:py-10 max-991:-mx-20 max-991:px-20 max-767:-mx-15 max-767:px-15">
+            <div class="style-gulde-link-wrapper sticky top-[100px] max-991:static bg-surface-one border border-solid border-border rounded-8 p-16 max-991:p-8 flex flex-col max-991:flex-row gap-12 max-991:gap-8 max-991:overflow-x-auto max-991:scrollbar-hide">
+              <a href="#colors" class="style-guide-link px-20 py-10 max-991:px-16 max-991:py-8 text-[18px] max-991:text-[14px] text-ink-body font-medium no-underline hover:text-brand-primary transition-all duration-300 whitespace-nowrap">Colors</a>
+              <a href="#typography" class="style-guide-link px-20 py-10 max-991:px-16 max-991:py-8 text-[18px] max-991:text-[14px] text-ink-body font-medium no-underline hover:text-brand-primary transition-all duration-300 whitespace-nowrap">Typography</a>
+              <a href="#buttons" class="style-guide-link px-20 py-10 max-991:px-16 max-991:py-8 text-[18px] max-991:text-[14px] text-ink-body font-medium no-underline hover:text-brand-primary transition-all duration-300 whitespace-nowrap">Buttons</a>
+              <a href="#icons" class="style-guide-link px-20 py-10 max-991:px-16 max-991:py-8 text-[18px] max-991:text-[14px] text-ink-body font-medium no-underline hover:text-brand-primary transition-all duration-300 whitespace-nowrap">Icons</a>
+            </div>
+          </aside>
+
+          <!-- Content Wrapper -->
+          <div class="flex flex-col gap-100 max-991:gap-80 max-767:gap-60 overflow-hidden">
+            <!-- Colors -->
+            <section id="colors" class="style-guide-content-section flex flex-col gap-40 max-767:gap-30">
+              <div class="bg-brand-secondary-one rounded-[50px] py-20 px-32 max-767:px-20 shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)]">
+                <h2 class="text-[26px] md:text-[32px] xl:text-[40px] 2xl:text-[56px] text-white text-center font-medium m-0 leading-[1.2]">Colors</h2>
+              </div>
+              <div class="grid grid-cols-3 max-1440:grid-cols-3 max-1280:grid-cols-2 max-767:grid-cols-2 max-479:grid-cols-1 gap-20">
+                {[
+                  { name: 'Primary color', hex: '#A9E702', class: 'bg-brand-primary' },
+                  { name: 'Secondary color one', hex: '#0A0119', class: 'bg-brand-secondary-one' },
+                  { name: 'Secondary color two', hex: '#2B3314', class: 'bg-brand-secondary-two' },
+                  { name: 'Text color', hex: '#626262', class: 'bg-ink-body' },
+                  { name: 'BG color one', hex: '#EBEEE9', class: 'bg-surface-one' },
+                  { name: 'BG color two', hex: '#F9FAF6', class: 'bg-surface-two' },
+                  { name: 'Border color', hex: '#DADDD1', class: 'bg-border' },
+                ].map((color) => (
+                  <div class="border border-solid border-border rounded-16 overflow-hidden flex flex-col h-full">
+                    <div class={`h-[150px] max-767:h-[120px] w-full ${color.class}`}></div>
+                    <div class="p-20 max-767:p-15 bg-white flex flex-col gap-8 flex-grow">
+                      <div class="text-[18px] max-767:text-[16px] font-medium text-brand-secondary-one">{color.name}</div>
+                      <p class="text-[16px] max-767:text-[14px] text-ink-body m-0 uppercase mt-auto">{color.hex}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <!-- Typography -->
+            <section id="typography" class="style-guide-content-section flex flex-col gap-40 max-767:gap-30">
+              <div class="bg-brand-secondary-one rounded-[50px] py-20 px-32 max-767:px-20 shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)]">
+                <h2 class="text-[26px] md:text-[32px] xl:text-[40px] 2xl:text-[56px] text-white text-center font-medium m-0 leading-[1.2]">Typography</h2>
+              </div>
+              <div class="flex flex-col gap-60 max-991:gap-50 max-767:gap-40 p-10">
+                <div class="flex flex-col gap-16">
+                  <h1 class="text-h1 max-991:text-[40px] max-767:text-[32px] text-brand-secondary-one font-medium m-0">Heading 1</h1>
+                  <p class="text-[18px] max-767:text-[16px] text-ink-body m-0">H1 - 72px /130% || Medium || Roboto</p>
+                </div>
+                <div class="flex flex-col gap-16">
+                  <h2 class="text-h2 max-991:text-[32px] max-767:text-[28px] text-brand-secondary-one font-medium m-0">Heading 2</h2>
+                  <p class="text-[18px] max-767:text-[16px] text-ink-body m-0">H2 - 56px /120% || Medium || Roboto</p>
+                </div>
+                <div class="flex flex-col gap-16">
+                  <h3 class="text-h3 max-767:text-[22px] text-brand-secondary-one font-medium m-0">Heading 3</h3>
+                  <p class="text-[18px] max-767:text-[16px] text-ink-body m-0">H3 - 32px /130% || Medium || Roboto</p>
+                </div>
+                <div class="flex flex-col gap-16">
+                  <p class="text-body text-ink-body m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.</p>
+                  <p class="text-[18px] max-767:text-[16px] text-ink-body m-0">Paragraph - 20px /150% || Regular || Roboto</p>
+                </div>
+                <div class="w-full overflow-hidden">
+                  <blockquote 
+                    class="m-0 pt-[115px] pb-40 px-60 max-991:px-40 max-767:px-20 max-767:pt-[100px] border-none bg-surface-one rounded-16 text-center"
+                    style={`background-image: url(${getImageSrc('quote-icon.svg')}); background-position: 50% 40px; background-repeat: no-repeat; background-size: 48px;`}
+                  >
+                    <p class="text-[26px] max-991:text-[22px] max-767:text-[18px] text-brand-secondary-one font-normal leading-[1.4] m-0">
+                      “Embrace each moment with courage and determination, for it is through challenges that we grow. Remember, success is not measured by the absence of obstacles, but by the strength to overcome them.”
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </section>
+
+            <!-- Buttons -->
+            <section id="buttons" class="style-guide-content-section flex flex-col gap-40 max-767:gap-30">
+              <div class="bg-brand-secondary-one rounded-[50px] py-20 px-32 max-767:px-20 shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)]">
+                <h2 class="text-[26px] md:text-[32px] xl:text-[40px] 2xl:text-[56px] text-white text-center font-medium m-0 leading-[1.2]">Buttons</h2>
+              </div>
+              <div class="flex items-start gap-30 flex-wrap p-10">
+                <a href="#" class="btn-primary min-w-[220px] max-767:min-w-full justify-between pr-4 group">
+                  <span class="text-[18px] font-medium leading-none">Primary Button</span>
+                  <div class="w-42 h-42 bg-brand-primary text-brand-secondary-one rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none">
+                      <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </section>
+
+            <!-- Icons -->
+            <section id="icons" class="style-guide-content-section flex flex-col gap-40 max-767:gap-30">
+              <div class="bg-brand-secondary-one rounded-[50px] py-20 px-32 max-767:px-20 shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)]">
+                <h2 class="text-[26px] md:text-[32px] xl:text-[40px] 2xl:text-[56px] text-white text-center font-medium m-0 leading-[1.2]">Icons</h2>
+              </div>
+              <div class="grid grid-cols-6 max-1280:grid-cols-5 max-991:grid-cols-4 max-767:grid-cols-3 max-479:grid-cols-2 gap-40 max-767:gap-20 p-10 place-items-center">
+                {icons.map((icon) => (
+                  <div class="flex items-center justify-center p-10 bg-white rounded-8 border border-solid border-border w-full aspect-square shadow-xs">
+                    <img src={getImageSrc(icon)} alt="Style Guide Icon" class="w-auto h-auto max-w-[48px] max-767:max-w-[32px]" loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<CTASection />
+</PageLayout>
+
+<script>
+  // Handle active states for sidebar links on scroll
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -70% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`.style-guide-link[href="#${id}"]`);
+        
+        document.querySelectorAll('.style-guide-link').forEach(link => {
+          link.classList.remove('w--current');
+        });
+        
+        if (activeLink) {
+          activeLink.classList.add('w--current');
+        }
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.style-guide-content-section').forEach(section => {
+    observer.observe(section);
+  });
+</script>
+
+<style>
+  .style-guide-link.w--current {
+    background-color: #a9e702; /* Brand Primary */
+    color: #0a0119; /* Brand Secondary One */
+    border-radius: 50px;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06), 0 2px 4px rgba(16, 24, 40, 0.04);
+  }
+</style>

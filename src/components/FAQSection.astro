@@ -1,0 +1,113 @@
+---
+import { faqs } from '../data/faqs';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+
+const { heading = faqs.heading, subheading = faqs.subheading } = Astro.props;
+
+const mid = Math.ceil(faqs.items.length / 2);
+const blockOne = faqs.items.slice(0, mid);
+const blockTwo = faqs.items.slice(mid);
+---
+
+<section
+  class="my-16 bg-surface-two rounded-16 section-gap"
+  aria-labelledby="faq-heading"
+  data-faq-section
+>
+  <div class="main-container">
+
+    <!-- Section header: h2 left | description right -->
+    <div
+      class="flex items-center justify-between gap-16 mb-60 max-991:mb-40 min-1280:mb-80 max-991:flex-col max-991:items-start"
+      data-fade-scale
+    >
+      <h2
+        id="faq-heading"
+        class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-heading mt-0 mb-0 max-w-full min-1280:max-w-480 max-767:max-w-none"
+      >
+        {heading}
+      </h2>
+      <p class="text-body text-ink-body m-0 mb-0 max-w-full min-992:max-w-500 min-1280:max-w-500 min-1440:max-w-600">
+        {subheading}
+      </p>
+    </div>
+
+    <!-- FAQ grid: 2 col → 1 col at 991px -->
+    <div class="grid grid-cols-2 gap-24 max-991:grid-cols-1" data-stagger>
+
+      <!-- Block 1 -->
+      <div class="flex flex-col gap-24">
+        {blockOne.map((item, i) => (
+          <div
+            class="relative overflow-hidden border border-solid border-border bg-surface-one rounded-8 p-24 max-991:p-20 max-479:px-16"
+            data-stagger-item
+          >
+            <button
+              class="w-full flex justify-between items-start gap-20 border-0 bg-transparent cursor-pointer p-0 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-a-${i}`}
+            >
+              <span class="text-card-num leading-snug font-medium text-ink-heading min-1280:text-h3 max-767:text-stat max-479:text-body max-479:font-medium">
+                {item.question}
+              </span>
+              <span class="min-w-32 min-h-32 rounded-full flex items-center justify-center border border-solid border-brand-icon-highlight mt-5 max-767:mt-2 relative flex-shrink-0">
+                <span class="bg-brand-icon-highlight w-14 h-2 rounded-100"></span>
+                <span class="bg-brand-icon-highlight w-2 h-14 rounded-100 absolute" data-faq-plus></span>
+              </span>
+            </button>
+            <div id={`faq-a-${i}`} class="hidden">
+              <p class="text-body text-ink-body mb-0 mt-20 max-w-720">{item.answer}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Block 2 -->
+      <div class="flex flex-col gap-24">
+        {blockTwo.map((item, i) => (
+          <div
+            class="relative overflow-hidden border border-solid border-border bg-surface-one rounded-8 p-24 max-991:p-20 max-479:px-16"
+            data-stagger-item
+          >
+            <button
+              class="w-full flex justify-between items-start gap-20 border-0 bg-transparent cursor-pointer p-0 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-b-${i}`}
+            >
+              <span class="text-card-num leading-snug font-medium text-ink-heading min-1280:text-h3 max-767:text-stat max-479:text-body max-479:font-medium">
+                {item.question}
+              </span>
+              <span class="min-w-32 min-h-32 rounded-full flex items-center justify-center border border-solid border-brand-icon-highlight mt-5 max-767:mt-2 relative flex-shrink-0">
+                <span class="bg-brand-icon-highlight w-14 h-2 rounded-100"></span>
+                <span class="bg-brand-icon-highlight w-2 h-14 rounded-100 absolute" data-faq-plus></span>
+              </span>
+            </button>
+            <div id={`faq-b-${i}`} class="hidden">
+              <p class="text-body text-ink-body mb-0 mt-20 max-w-720">{item.answer}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-section] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const answerId = btn.getAttribute('aria-controls')!;
+      const answer = document.getElementById(answerId);
+      const plus = btn.querySelector<HTMLElement>('[data-faq-plus]');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      answer?.classList.toggle('hidden', isOpen);
+      plus?.classList.toggle('hidden', !isOpen);
+    });
+  });
+</script>

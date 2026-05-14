@@ -1,0 +1,88 @@
+---
+import { about } from '../../data/about';
+import { getImageSrc } from '../../utils/imageMap';
+---
+
+<!-- margin-y (mt-16 mb-16) + page-wrapper horizontal inset for rounded-16 card -->
+  <section class="rounded-16 bg-surface-two my-16" aria-labelledby="about-intro-heading">
+    <div class="section-gap">
+      <div class="main-container">
+
+        <!-- about-intro-upper: 1fr 1.5fr grid, gap-24, items-end → single col at ≤767px -->
+        <div class="grid grid-cols-about-intro gap-24 items-end max-767:grid-cols-1 max-479:gap-16">
+
+          <!-- about-intro-image-block: main tall image -->
+          <div>
+            <img
+              src={getImageSrc(about.intro.images.main)}
+              alt="About Saafigo team"
+              loading="lazy"
+              class="w-full rounded-4 block"
+              data-fade-scale
+            />
+          </div>
+
+          <!-- about-intro-inner: heading + 2-col image grid -->
+          <div>
+            <!-- about-intro-title-block: mb-45, max-767:mb-30 max-767:max-w-430 -->
+            <div class="mb-45 max-767:mb-30 max-767:max-w-430">
+              <h2
+                id="about-intro-heading"
+                class="mt-0 mb-0 text-ink-heading font-medium"
+                data-fade-scale
+              >
+                {about.intro.sectionHeading}
+              </h2>
+            </div>
+
+            <!-- about-intro-image-grid: 1fr 1fr, gap-24 → 1col at ≤479px -->
+            <div class="grid grid-cols-2 gap-24 max-479:grid-cols-1 max-479:gap-16" data-stagger>
+              {about.intro.images.grid.map((img) => (
+                <img
+                  src={getImageSrc(img)}
+                  alt="Saafigo team"
+                  loading="lazy"
+                  class="w-full rounded-4 block"
+                  data-stagger-item
+                />
+              ))}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- about-intro-lower: flex row, gap-40, items-end, mt-60 -->
+        <!-- ≥1280px: mt-80 | ≤767px: flex-col gap-24 items-start mt-40 -->
+        <div class="flex gap-40 items-end mt-60 min-1280:mt-80 max-767:flex-col max-767:gap-24 max-767:items-start max-767:mt-40">
+
+          <!-- content-block 1: Our Story heading + p1 -->
+          <div class="flex-1 min-w-0">
+            <!-- our-story-title-block: mb-24 -->
+            <div class="mb-24">
+              <h2 class="mt-0 mb-0 text-ink-heading font-medium" data-fade-scale>
+                {about.intro.story.heading}
+              </h2>
+            </div>
+            <p class="text-body text-ink-body mb-0" data-fade-scale>
+              {about.intro.story.paragraphs[0]}
+            </p>
+          </div>
+
+          <!-- about-intro-content-separator: 1px vertical h-110 → horizontal w-full h-px at ≤767px -->
+          <div
+            class="flex-none w-px bg-border h-110 max-767:w-full max-767:h-px"
+            aria-hidden="true"
+          />
+
+          <!-- content-block 2: p2 -->
+          <div class="flex-1 min-w-0">
+            <p class="text-body text-ink-body mb-0" data-fade-scale>
+              {about.intro.story.paragraphs[1]}
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>

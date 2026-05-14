@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getImageSrc } from '../../utils/imageMap';
+
+const bgStyle = `background-image: linear-gradient(rgba(235, 238, 233, 0.7), rgba(235, 238, 233, 0.7)), url(${getImageSrc('hero-bg-image.webp')});`;
+---
+
+<BaseLayout
+  title="Sign In — Saafigo"
+  description="Please enter your details to sign in to your Saafigo account."
+>
+  <div class="user-page-wrapper grid grid-cols-[1.25fr_1fr] max-1280:grid-cols-[1.1fr_1fr] max-767:grid-cols-1 min-h-screen relative overflow-hidden bg-cover bg-no-repeat bg-center" style={bgStyle}>
+    <!-- Illustration Side -->
+    <div class="user-image-wrapper flex flex-col justify-center items-center p-60 max-991:p-40 max-767:p-20">
+      <img src={getImageSrc('sign-in.svg')} alt="User Image" class="user-image w-full max-w-[635px] h-auto" loading="eager" />
+    </div>
+
+    <!-- Form Side -->
+    <div class="user-form-wrapper flex items-center justify-center p-[15px] max-767:p-15">
+      <div class="user-form-form bg-white text-center rounded-16 flex flex-col justify-center items-center p-50 max-1280:p-50 max-991:p-20 max-767:p-30 w-full max-w-auto min-h-full max-767:min-h-auto shadow-[0_12px_16px_-4px_rgba(16,24,40,0.08),0_4px_6px_-2px_rgba(16,24,40,0.03)] overflow-auto">
+        <div class="user-header max-w-[565px] mb-40 max-991:mb-30 max-767:mb-20">
+          <a href="/" class="brand-logo-iink mb-0 inline-block">
+            <img src={getImageSrc('logo-icon.svg')} alt="Brand Logo Icon" class="brand-logo-icon w-[72px] h-[72px]" loading="lazy" />
+          </a>
+          <h2 class="user-title text-[28px] md:text-[32px] lg:text-[48px] xl:text-[56px] text-brand-secondary-one font-medium m-0 leading-[1.1] mt-24 mb-16">Welcome Back!</h2>
+          <div class="user-text text-[18px] lg:text-[20px] text-ink-body">Please enter your details</div>
+        </div>
+        
+        <form id="wf-form-Sign-In" name="wf-form-Sign-In" method="get" class="user-form-block flex flex-col items-stretch w-full max-w-[425px]">
+          <div class="user-input-field-wrapper flex flex-col gap-24">
+            <div class="input-field-block flex flex-col items-start gap-12">
+              <label for="Name-4" class="user-form-label text-[20px] font-medium text-brand-secondary-one">Username or Email Address :</label>
+              <input 
+                class="utility-input-field w-full h-48 bg-surface-one border border-solid border-border rounded-8 px-20 text-[18px] text-brand-secondary-one placeholder:text-ink-body focus:border-brand-secondary-two outline-none transition-all duration-300" 
+                maxlength="256" 
+                name="Name" 
+                placeholder="Username" 
+                type="text" 
+                id="Name-4" 
+                required
+              />
+            </div>
+            <div class="input-field-block flex flex-col items-start gap-12">
+              <label for="Password" class="user-form-label text-[20px] font-medium text-brand-secondary-one">Password :</label>
+              <input 
+                class="utility-input-field w-full h-48 bg-surface-one border border-solid border-border rounded-8 px-20 text-[18px] text-brand-secondary-one placeholder:text-ink-body focus:border-brand-secondary-two outline-none transition-all duration-300" 
+                maxlength="256" 
+                name="Password" 
+                placeholder="Password" 
+                type="password" 
+                id="Password" 
+                required
+              />
+            </div>
+          </div>
+          
+          <button type="submit" class="submit-button bg-brand-secondary-one text-white rounded-[50px] flex items-center justify-center h-[50px] w-full mt-15 md:mt-30 shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)] hover:bg-brand-primary hover:text-brand-secondary-one group transition-all duration-300 cursor-pointer border-none outline-none overflow-hidden">
+            <span class="text-[18px] lg:text-[20px] font-medium leading-none">Sign In</span>
+          </button>
+
+          <div class="user-checkbox-wrapper flex items-center justify-between gap-12 flex-wrap mt-24">
+            <label class="flex items-center gap-8 cursor-pointer">
+              <input
+                type="checkbox"
+                name="Remember-Me"
+                id="Remember-Me"
+                class="w-20 h-20 rounded-4 border border-border accent-brand-secondary-two"
+              />
+              <span class="user-checkbox-label text-[18px] text-ink-body">Remember Me</span>
+            </label>
+            <a href="/user-authentication/forgot-password" class="user-footer-link text-[18px] text-brand-secondary-two font-medium no-underline hover:text-brand-secondary-one transition-colors duration-300">
+              Forgot Password?
+            </a>
+          </div>
+        </form>
+
+        <div class="user-footer flex items-center justify-center gap-16 flex-wrap mt-40">
+          <div class="user-footer-text text-[18px] text-brand-secondary-one">Don’t have an account?</div>
+          <a href="/user-authentication/sign-up" class="user-footer-link text-[18px] text-brand-secondary-two font-medium no-underline hover:text-brand-secondary-one transition-colors duration-300">
+            Sign Up
+          </a>
+        </div>
+        
+        <!-- Success/Fail States Placeholder -->
+        <div class="w-form-done hidden mt-20 p-20 bg-green-50 text-green-700 rounded-8">
+          <div>Thank you! Your submission has been received!</div>
+        </div>
+        <div class="w-form-fail hidden mt-20 p-20 bg-red-50 text-red-700 rounded-8">
+          <div>Oops! Something went wrong while submitting the form.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+</style>

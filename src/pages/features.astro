@@ -1,0 +1,25 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeaturesIntroSection from '../components/features/FeaturesIntroSection.astro';
+import FeaturesSection from '../components/home/FeaturesSection.astro';
+import AdvancedFeaturesSection from '../components/features/AdvancedFeaturesSection.astro';
+import CTASection from '../components/CTASection.astro';
+import { featuresPage } from '../data/features';
+---
+
+<PageLayout
+  title="Features — Saafigo"
+  description="Explore the powerful features built into Saafigo for better sales, employee, product and financial management."
+>
+  <PageHero
+    breadcrumb="Features"
+    heading={featuresPage.hero.heading}
+    headingHighlight={featuresPage.hero.headingHighlight}
+    headingEnd={featuresPage.hero.headingEnd}
+  />
+  <FeaturesIntroSection />
+  <FeaturesSection />
+  <AdvancedFeaturesSection />
+  <CTASection />
+</PageLayout>

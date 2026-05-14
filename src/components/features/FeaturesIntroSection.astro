@@ -1,0 +1,54 @@
+---
+import { featuresPage } from '../../data/features';
+import { getImageSrc } from '../../utils/imageMap';
+---
+
+<section
+  class="rounded-16 bg-surface-two section-gap my-16"
+  style={`background-image: url(${getImageSrc('features-intro-bg.webp')}); background-position: 50% 0; background-repeat: no-repeat; background-size: auto;`}
+  aria-labelledby="features-intro-heading"
+>
+  <div class="main-container">
+
+    <!-- section-title-wrapper: mb-60 → ≥1280: mb-80 → ≤767: mb-40 -->
+    <div class="mb-60 min-1280:mb-80 max-767:mb-40">
+      <!-- section-title-block: flex col, centered -->
+      <div class="flex flex-col items-center text-center gap-16">
+        <h2
+          id="features-intro-heading"
+          class="mt-0 mb-0 text-ink-heading font-medium max-w-800 min-1440:max-w-950"
+          data-fade-scale
+        >
+          {featuresPage.intro.heading}
+        </h2>
+        <p
+          class="text-body text-ink-body m-0 max-w-480 min-1440:max-w-550"
+          data-fade-scale
+        >
+          {featuresPage.intro.subheading}
+        </p>
+      </div>
+    </div>
+
+    <!-- features-intro-grid: grid 4 cols, gap-16 → ≥1280: gap-24 → ≤991: 2 cols gap-24 → ≤479: 1 col -->
+    <div
+      class="grid grid-cols-4 gap-16 min-1280:gap-24 max-991:grid-cols-2 max-991:gap-24 max-479:grid-cols-1"
+      data-stagger
+    >
+      {featuresPage.intro.cards.map((card) => (
+        <div
+          class="flex flex-col gap-16 justify-between bg-surface-one rounded-4 p-16 min-1280:p-24 max-991:p-24"
+          data-stagger-item
+        >
+          <!-- features-icon-block: bg-brand-primary, rounded-full, 48x48 -->
+          <div class="bg-brand-primary rounded-full flex items-center justify-center w-48 h-48 flex-shrink-0">
+            <img src={getImageSrc(card.icon)} alt="" aria-hidden="true" loading="lazy" />
+          </div>
+          <h3 class="text-card-num min-1280:text-h3 mt-0 mb-0 font-medium">{card.title}</h3>
+          <p class="text-body text-ink-body m-0">{card.description}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

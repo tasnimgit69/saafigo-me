@@ -1,0 +1,89 @@
+---
+import { home } from '../../data/home';
+import { getImageSrc } from '../../utils/imageMap';
+const { testimonials } = home;
+---
+
+<section class="section-gap bg-surface-two rounded-16" aria-labelledby="testimonials-heading">
+  <div class="main-container">
+
+    <!-- Section heading -->
+    <div class="mb-60 max-991:mb-40" data-fade-scale>
+      <h2 id="testimonials-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-heading mt-0 mb-0">
+        {testimonials.heading}
+      </h2>
+    </div>
+
+    <!-- Accordion wrapper -->
+    <div
+      class="flex justify-between gap-16 min-1280:gap-24 max-991:flex-col max-991:gap-40"
+      data-testimonial-wrapper
+      data-fade-scale
+    >
+      {testimonials.items.map((item, idx) => (
+        <div
+          class:list={[
+            'border border-solid border-border bg-surface-white rounded-8 flex items-center overflow-hidden transition-all duration-600 cursor-pointer',
+            'max-991:w-auto max-991:sticky max-991:top-50 max-991:items-stretch',
+            'max-767:static max-767:flex-col max-767:justify-between max-767:items-center max-767:p-20',
+            idx === 1 ? 'w-3/5' : 'w-1/5',
+          ]}
+          data-testimonial-item
+          role="button"
+          tabindex="0"
+          aria-label={`Testimonial from ${item.name}`}
+        >
+          <!-- Author card -->
+          <div class="flex-none flex flex-col justify-center items-start w-178 p-8 pb-16 min-1280:w-222 min-1440:w-252 max-991:w-280 max-767:w-full max-991:pt-16 max-991:px-16 max-479:items-center max-479:w-full max-767:p-0">
+            <div class="bg-surface-three rounded-4 pt-16 px-16 max-479:w-full">
+              <img
+                src={getImageSrc(item.image)}
+                alt={item.name}
+                loading="lazy"
+                class="block"
+              />
+            </div>
+            <div class="mt-16 min-1280:px-8">
+              <h3 class="text-stat font-medium text-ink-heading mt-0 mb-0">{item.name}</h3>
+              <div class="text-body text-ink-body">{item.designation}</div>
+            </div>
+          </div>
+
+          <!-- Content block -->
+          <div class="w-full h-full flex max-991:h-auto max-767:mt-[20px]">
+            <div class="flex-none flex flex-col justify-center items-start w-360 h-full p-20 min-1280:w-450 min-1280:p-30 min-1440:w-510 min-1440:p-40 max-991:w-full max-991:p-40 max-479:w-full max-767:p-0">
+              <img
+                src={getImageSrc('testimonial-quote.svg')}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="block mb-24 min-1280:mb-40"
+              />
+              <p class="text-body text-ink-body m-0">{item.quote}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('[data-testimonial-item]');
+  items.forEach((item, i) => {
+    const activate = () => {
+      items.forEach((el, j) => {
+        el.classList.remove('w-1/5', 'w-3/5');
+        el.classList.add(j === i ? 'w-3/5' : 'w-1/5');
+      });
+    };
+    item.addEventListener('click', activate);
+    item.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+</script>

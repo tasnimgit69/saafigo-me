@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImageSrc } from '../utils/imageMap';
+---
+
+<BaseLayout
+  title="404 — Page Not Found — Saafigo"
+  description="The page you are looking for could not be found."
+>
+  <div class="utility-page-wrap flex items-center justify-center w-full min-h-screen p-15 bg-surface-one" aria-label="Page not found">
+    <div class="page-content-404 relative z-[5] bg-white rounded-16 flex flex-col justify-center items-center w-full min-h-[calc(100vh-30px)] px-15 text-center">
+      <img src={getImageSrc('image-404.svg')} alt="404 illustration" class="utility-image w-full max-w-[360px] md:max-w-[400px] lg:max-w-[497px] h-auto" loading="eager" />
+
+      <div class="utilty-content-block flex flex-col items-center mt-30">
+        <h1 class="utilty-title text-h3 md:text-[32px] lg:text-[40px] xl:text-[56px] text-brand-secondary-one font-medium m-0">Oops... Page Not Found!</h1>
+        <div class="utility-text text-[20px] text-ink-body max-w-[475px] mt-16 mb-32">
+          Please return to the site's homepage, It looks like nothing was found at this location.
+        </div>
+      </div>
+
+      <div class="button-wrapper">
+        <a href="/" class="primary-button bg-brand-secondary-one text-white rounded-[50px] flex items-center justify-between p-4 pl-24 min-w-[241px] shadow-[0_4px_8px_rgba(16,24,40,0.45),inset_0_16px_24px_rgba(255,255,255,0.5)] group transition-all duration-300 no-underline">
+          <div class="button-content-block">
+            <div class="button-text text-[18px] font-medium leading-none">Go Back to Home</div>
+          </div>
+          <div class="button-icon-block w-42 h-42 bg-brand-primary text-brand-secondary-one rounded-full flex items-center justify-center transition-transform duration-300 group-hover:bg-[#ffffff]">
+            <div class="button-icon leading-[0] up">
+              <svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none">
+                <path d="M5.84315 12.0006H17.1569" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12.5605 7.4043L17.1567 12.0005L12.5605 16.5967" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+</style>

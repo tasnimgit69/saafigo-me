@@ -1,0 +1,190 @@
+---
+import { getImageSrc } from '../../utils/imageMap';
+
+const advantages = [
+  {
+    image: 'our-advantages-image-dark-1.webp',
+    title: 'Management With Various Roles',
+    description: 'This tool lets me create custom proposals with dynamic pricing tables without leaving Salesforce.',
+  },
+  {
+    image: 'our-advantages-image-dark-2.webp',
+    title: 'Can Be Integrated',
+    description: 'Keep data consistent, with native CRM integrations that simplify your entire Tool workflow.',
+  },
+  {
+    image: 'our-advantages-image-dark-3.webp',
+    title: 'Communication is Easier',
+    description: 'Connect easily with your favorite tools for smooth, steady workflows that boost your results.',
+  },
+  {
+    image: 'our-advantages-image-dark-4.webp',
+    title: 'Sales Data Graph',
+    description: 'Visualize Sales Data Trends for Clear Insights and Smarter, More Informed Decision-Making.',
+  },
+];
+---
+
+<!--
+  our-advantage-section-dark 
+
+  section-gap-large:
+    base: pt-100 pb-100
+    min-1440: pt-140 pb-140
+    max-991: pt-80 pb-80
+    max-767: pt-60 pb-60
+
+  advantage-bg-shape-block: flex col, align-center (no bg, no padding)
+
+  our-advantage-main-wrapper:
+    z-index: 2; position: relative;
+    margin-top: -520px (base), -400px (@991), -53% (@767) — JS-controlled
+
+  section-title-wrapper: mb-60 (base), mb-80 (@1280), mb-40 (@767)
+  section-title-block: flex col, align-center, text-center, gap-16
+  section-title-light: color white
+  section-title-except-light.our-advantages: color dark-text, max-w-480 (base), max-w-550 (@1440)
+
+  our-advantage-upper-grid: grid 1.45fr 1fr, gap-24 — JS collapses to 1fr at ≤767
+  our-advantage-lower-grid: grid 1fr 1.45fr, gap-24, mt-24 — JS collapses to 1fr at ≤767
+
+  our-advantage-card-block-dark:
+    z-1; border border-border-dark; bg-dark-bg; rounded-24; p-20; relative; overflow-hidden
+    max-479: rounded-16, px-16
+
+  our-advantage-image-dark: rounded-16; max-479: rounded-8
+  our-advantage-content-block: mt-20 (base), mt-32 (@1280)
+  our-advantage-title-light: color white; mb-16; max-479: mb-10
+  our-advantage-except-light: color dark-text
+
+  card-shape: absolute top-0 left-0; z-[-1]; opacity-50; w-55px h-830px; rounded-830px;
+    gradient white→transparent; blur(60px); rotate(-40deg); transform-origin 0 0
+-->
+<section aria-labelledby="advantages-dark-heading">
+  <div class="py-100 min-1440:py-140 max-991:py-80 max-767:py-60">
+    <div class="main-container">
+
+      <!-- advantage-bg-shape-block -->
+      <div class="flex flex-col items-center">
+        <img
+          src={getImageSrc('advantage-bg-shape.webp')}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          class="block max-w-full"
+        />
+      </div>
+
+      <!-- our-advantage-main-wrapper: margin-top set by JS -->
+      <div
+        class="relative z-10"
+        id="advantages-dark-wrapper"
+        style="margin-top: -670px;"
+      >
+
+        <!-- section-title-wrapper + section-title-block -->
+        <div class="mb-60 min-1280:mb-80 max-767:mb-40" data-fade-scale>
+          <div class="flex flex-col items-center text-center gap-16">
+            <h2 id="advantages-dark-heading" class="text-h2 max-767:text-[30px] 2xl:text-[56px] font-medium text-ink-white m-0">Our Advantage</h2>
+            <p class="text-body text-dark-text m-0 max-w-550 min-1440:max-w-550">
+              Unlock your team's full potential, optimize sales processes, and drive substantial revenue growth with our platform.
+            </p>
+          </div>
+        </div>
+
+        <!-- our-advantage-upper-grid: 1.45fr 1fr (grid-template-columns set by JS) -->
+        <div
+          class="grid gap-24"
+          id="advantages-dark-upper"
+          style="grid-template-columns: 1.45fr 1fr;"
+          data-stagger
+        >
+          {advantages.slice(0, 2).map((item) => (
+            <article
+              class="relative z-10 border border-solid border-border-dark bg-dark-bg rounded-24 p-20 max-479:rounded-16 max-479:px-16 overflow-hidden"
+              data-stagger-item
+            >
+              <img
+                src={getImageSrc(item.image)}
+                alt={item.title}
+                loading="lazy"
+                class="w-full block rounded-16 max-479:rounded-8"
+              />
+              <div class="mt-20 min-1280:mt-32">
+                <h3 class="text-h3 font-medium text-ink-white mb-16 max-479:mb-10 mt-0">{item.title}</h3>
+                <p class="text-body text-dark-text m-0">{item.description}</p>
+              </div>
+              <!-- card-shape -->
+              <div
+                class="absolute top-0 left-0 z-[-1] opacity-50 pointer-events-none"
+                style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+                aria-hidden="true"
+              ></div>
+            </article>
+          ))}
+        </div>
+
+        <!-- our-advantage-lower-grid: 1fr 1.45fr (grid-template-columns set by JS) -->
+        <div
+          class="grid gap-24 mt-24"
+          id="advantages-dark-lower"
+          style="grid-template-columns: 1fr 1.45fr;"
+          data-stagger
+        >
+          {advantages.slice(2, 4).map((item) => (
+            <article
+              class="relative z-10 border border-solid border-border-dark bg-dark-bg rounded-24 p-20 max-479:rounded-16 max-479:px-16 overflow-hidden"
+              data-stagger-item
+            >
+              <img
+                src={getImageSrc(item.image)}
+                alt={item.title}
+                loading="lazy"
+                class="w-full block rounded-16 max-479:rounded-8"
+              />
+              <div class="mt-20 min-1280:mt-32">
+                <h3 class="text-h3 font-medium text-ink-white mb-16 max-479:mb-10 mt-0">{item.title}</h3>
+                <p class="text-body text-dark-text m-0">{item.description}</p>
+              </div>
+              <!-- card-shape -->
+              <div
+                class="absolute top-0 left-0 z-[-1] opacity-50 pointer-events-none"
+                style="width: 55px; height: 830px; border-radius: 830px; background-image: linear-gradient(180deg, #fff, transparent); filter: blur(60px); transform-origin: 0 0; transform: rotate(-40deg);"
+                aria-hidden="true"
+              ></div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wrapper   = document.getElementById('advantages-dark-wrapper') as HTMLElement | null;
+  const upperGrid = document.getElementById('advantages-dark-upper')   as HTMLElement | null;
+  const lowerGrid = document.getElementById('advantages-dark-lower')   as HTMLElement | null;
+
+  function applyBreakpoints(): void {
+    if (!wrapper) return;
+    const w = window.innerWidth;
+
+    if (w <= 767) {
+      wrapper.style.marginTop = '-53%';
+      if (upperGrid) upperGrid.style.gridTemplateColumns = '1fr';
+      if (lowerGrid) lowerGrid.style.gridTemplateColumns = '1fr';
+    } else if (w <= 991) {
+      wrapper.style.marginTop = '-400px';
+      if (upperGrid) upperGrid.style.gridTemplateColumns = '1.45fr 1fr';
+      if (lowerGrid) lowerGrid.style.gridTemplateColumns = '1fr 1.45fr';
+    } else {
+      wrapper.style.marginTop = '-670px';
+      if (upperGrid) upperGrid.style.gridTemplateColumns = '1.45fr 1fr';
+      if (lowerGrid) lowerGrid.style.gridTemplateColumns = '1fr 1.45fr';
+    }
+  }
+
+  applyBreakpoints();
+  window.addEventListener('resize', applyBreakpoints);
+</script>

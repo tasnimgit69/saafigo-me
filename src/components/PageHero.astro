@@ -1,0 +1,95 @@
+---
+import { getImageSrc } from '../utils/imageMap';
+
+interface Props {
+  breadcrumb: string;
+  heading: string;
+  headingHighlight?: string;
+  headingEnd?: string;
+  highlightShape?: string;
+  /** Breakpoint at which highlight span padding shrinks to 5px.
+   *  Blog keeps max-479 (default); case-studies/integrations/pricing/contact use max-767. */
+  highlightSmallPadding?: 'max-479' | 'max-767';
+}
+const {
+  breadcrumb,
+  heading,
+  headingHighlight,
+  headingEnd,
+  highlightShape = 'title-span-shape-features.svg',
+  highlightSmallPadding = 'max-479',
+} = Astro.props;
+---
+
+<section
+  class="rounded-16 min-h-465 pt-195 pb-70
+         [background-size:auto,auto,cover]
+         min-1280:min-h-510
+         max-991:min-h-0 max-991:pt-150 max-991:pb-50 max-991:[background-size:40%,auto,cover]
+         max-767:pt-130 max-767:pb-30"
+  style={`background-image: url(${getImageSrc('breadcrumb-bg-shape.svg')}), linear-gradient(#ebeee9b3, #ebeee9b3), url(${getImageSrc('hero-bg-image.webp')}); background-position: 100% 100%, 0 0, 0 0; background-repeat: no-repeat, repeat, repeat;`}
+  aria-label="Page hero"
+>
+  <div class="main-container">
+    <!-- breadcrumb-content-block: flex col, gap-24 → ≥1280: gap-32 → ≥1440: gap-40 → ≤767: gap-16 -->
+    <div class="flex flex-col gap-24 items-start min-1280:gap-32 min-1440:gap-40 max-767:gap-16">
+
+      <!-- breadcrumb-subtitle-block: animated width 0 → auto via GSAP -->
+      <div
+        id="page-hero-subtitle-block"
+        class="flex items-center justify-start overflow-hidden border-solid border-t-0 border-b-0 border-x border-brand-secondary-two max-767:px-8"
+        style="width: 0"
+      >
+        <span class="flex-none px-16 py-4 text-brand-secondary-two text-stat font-medium max-767:text-body max-767:font-medium">
+          {breadcrumb}
+        </span>
+      </div>
+
+      <!-- breadcrumb-title-block: max-w-850 → ≥1280: max-w-1000 → ≥1440: max-w-1150 -->
+      <div class="max-w-850 min-1280:max-w-1000 min-1440:max-w-1150">
+        <h1
+          id="page-hero-heading"
+          class="mt-0 mb-0 text-ink-heading font-medium"
+          style="opacity: 0; transform: scale(0.92);"
+        >
+          {heading}
+          {headingHighlight && (
+            <span
+              class={`inline-block px-10 py-2 ${highlightSmallPadding === 'max-767' ? 'max-767:px-5' : 'max-479:px-5'}`}
+              style={`background-image: url(${getImageSrc(highlightShape)}); background-position: 50%; background-repeat: no-repeat; background-size: contain;`}
+            >{headingHighlight}</span>
+          )}
+          {headingEnd && <>{' '}{headingEnd}</>}
+        </h1>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  // Subtitle pill: expand width 0 → auto on page load
+  const subtitleBlock = document.getElementById('page-hero-subtitle-block');
+  if (subtitleBlock) {
+    gsap.to(subtitleBlock, {
+      width: 'auto',
+      duration: 0.8,
+      ease: 'power2.out',
+      delay: 0.3,
+    });
+  }
+
+  // Heading: fade + scale in on page load  
+  const heading = document.getElementById('page-hero-heading');
+  if (heading) {
+    gsap.to(heading, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.7,
+      ease: 'power2.out',
+      delay: 0.5,
+    });
+  }
+</script>

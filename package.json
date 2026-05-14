@@ -1,7 +1,7 @@
 {
   "name": "saafigo",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SaaS landing page Astro theme built with Tailwind CSS. Features homepage variants, blog, case studies, integrations, pricing, and more.",
   "author": {
     "name": "Aslam Hasib",
